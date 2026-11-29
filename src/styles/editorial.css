@@ -5257,6 +5257,13 @@ textarea:focus-visible {
   justify-content: center;
   margin-top: 8px;
   margin-bottom: -72px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.awrs-dotted-globe-wrap.is-dragging {
+  cursor: grabbing;
 }
 
 .awrs-globe-glow {

@@ -18,18 +18,23 @@ function handleSpotlightMove(e) {
   card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
 }
 
-// Simplified real-world continent polygons [lon, lat] for orthographic dotted globe
+// Simplified real-world continent polygons [lon, lat] for interactive 3D dotted globe
 const LAND_POLYGONS = [
   // India + South Asia
   [[68, 24], [70, 28], [74, 34], [78, 35], [81, 30], [88, 27], [92, 27], [95, 28], [93, 22], [89, 22], [86, 20], [82, 16], [80, 13], [78, 8], [76, 9], [73, 15], [72, 20], [69, 22]],
-  // Eurasia & Middle East
-  [[35, 32], [35, 37], [28, 41], [40, 44], [50, 40], [56, 26], [59, 22], [53, 16], [44, 13], [40, 20], [35, 29]],
-  [[10, 38], [0, 38], [-9, 39], [-5, 48], [5, 53], [15, 55], [25, 60], [32, 68], [60, 70], [95, 73], [130, 71], [160, 64], [140, 52], [130, 42], [122, 38], [120, 25], [108, 20], [105, 10], [100, 14], [96, 17], [92, 22], [88, 27], [78, 35], [70, 36], [62, 35], [52, 36], [42, 40], [28, 42], [18, 45]],
+  // Arabian Peninsula
+  [[35, 32], [35, 37], [40, 38], [50, 30], [56, 26], [59, 22], [53, 16], [44, 13], [40, 20], [35, 29]],
+  // Eurasia
+  [[-9, 39], [-5, 48], [5, 53], [15, 55], [25, 60], [32, 68], [60, 70], [95, 73], [130, 71], [160, 64], [140, 52], [130, 42], [122, 38], [120, 25], [108, 20], [105, 10], [100, 14], [96, 17], [92, 22], [88, 27], [78, 35], [70, 36], [62, 35], [52, 36], [42, 40], [28, 42], [18, 45], [10, 38], [0, 38]],
   // Africa
   [[-16, 15], [-13, 28], [0, 35], [12, 37], [32, 31], [43, 12], [51, 11], [41, -2], [40, -15], [32, -27], [20, -34], [14, -22], [12, -6], [8, 4], [-5, 5], [-14, 10]],
+  // North America
+  [[-165, 65], [-140, 69], [-115, 68], [-95, 62], [-80, 62], [-65, 52], [-70, 42], [-80, 32], [-82, 25], [-90, 29], [-97, 26], [-95, 19], [-85, 11], [-80, 9], [-92, 15], [-105, 20], [-115, 30], [-124, 40], [-130, 54], [-150, 60]],
+  // South America
+  [[-78, 9], [-72, 11], [-62, 10], [-50, 2], [-35, -6], [-39, -18], [-48, -28], [-58, -38], [-68, -52], [-73, -46], [-71, -30], [-70, -18], [-77, -12], [-81, -4]],
   // Australia
   [[114, -22], [122, -17], [131, -12], [136, -15], [142, -11], [149, -20], [153, -28], [150, -37], [140, -38], [130, -32], [116, -34], [114, -26]],
-  // Southeast Asia Islands (Sumatra/Borneo/Java)
+  // Southeast Asia Islands
   [[96, 5], [104, -1], [106, -6], [100, -3]],
   [[109, 1], [118, 5], [118, -3], [111, -3]],
 ];
@@ -45,7 +50,22 @@ function pointInPoly(lon, lat, poly) {
   return inside;
 }
 
-function projectOrtho(lon, lat, lon0 = 79, lat0 = 18, r = 108, cx = 130, cy = 128) {
+// Precompute static global landmass dots once
+const GLOBAL_DOTS = (() => {
+  const pts = [];
+  for (let lat = -60; lat <= 74; lat += 5.5) {
+    const lonStep = 5.5 / Math.max(0.32, Math.cos((lat * Math.PI) / 180));
+    for (let lon = -180; lon < 180; lon += lonStep) {
+      if (LAND_POLYGONS.some((poly) => pointInPoly(lon, lat, poly))) {
+        const isIndia = pointInPoly(lon, lat, LAND_POLYGONS[0]);
+        pts.push({ lon, lat, isIndia });
+      }
+    }
+  }
+  return pts;
+})();
+
+function projectOrtho(lon, lat, lon0, lat0, r = 108, cx = 130, cy = 128) {
   const rad = Math.PI / 180;
   const phi = lat * rad;
   const lam = (lon - lon0) * rad;
@@ -58,48 +78,89 @@ function projectOrtho(lon, lat, lon0 = 79, lat0 = 18, r = 108, cx = 130, cy = 12
 }
 
 function DottedGlobe() {
-  // Sample dots across lat/lon grid inside real continent polygons
-  const landDots = [];
-  for (let lat = -50; lat <= 74; lat += 4.2) {
-    const lonStep = 4.2 / Math.max(0.35, Math.cos((lat * Math.PI) / 180));
-    for (let lon = -20; lon <= 165; lon += lonStep) {
-      if (LAND_POLYGONS.some((poly) => pointInPoly(lon, lat, poly))) {
-        const pt = projectOrtho(lon, lat);
-        if (pt) {
-          const isIndia = pointInPoly(lon, lat, LAND_POLYGONS[0]);
-          landDots.push({ ...pt, isIndia });
-        }
-      }
-    }
-  }
+  const [rot, setRot] = useState({ lon: 80, lat: 20 });
+  const [isDragging, setIsDragging] = useState(false);
+  const dragRef = React.useRef({ active: false, lastX: 0, lastY: 0 });
 
-  // Exact coordinates for Korba, Chhattisgarh (22.3595° N, 82.7501° E)
-  const korba = projectOrtho(82.7501, 22.3595);
+  // Gentle auto-rotation when not dragging
+  useEffect(() => {
+    if (isDragging) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frameId;
+    let lastTime = performance.now();
+
+    const tick = (now) => {
+      const dt = Math.min(50, now - lastTime);
+      lastTime = now;
+      setRot((prev) => ({
+        ...prev,
+        lon: ((prev.lon + dt * 0.012 + 180) % 360) - 180,
+      }));
+      frameId = requestAnimationFrame(tick);
+    };
+
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
+  }, [isDragging]);
+
+  const handlePointerDown = (e) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragRef.current = { active: true, lastX: e.clientX, lastY: e.clientY };
+    setIsDragging(true);
+  };
+
+  const handlePointerMove = (e) => {
+    if (!dragRef.current.active) return;
+    const dx = e.clientX - dragRef.current.lastX;
+    const dy = e.clientY - dragRef.current.lastY;
+    dragRef.current.lastX = e.clientX;
+    dragRef.current.lastY = e.clientY;
+    setRot((prev) => ({
+      lon: ((prev.lon - dx * 0.45 + 180) % 360 + 360) % 360 - 180,
+      lat: Math.max(-65, Math.min(65, prev.lat + dy * 0.35)),
+    }));
+  };
+
+  const handlePointerUp = () => {
+    dragRef.current.active = false;
+    setIsDragging(false);
+  };
+
+  const korba = projectOrtho(82.7501, 22.3595, rot.lon, rot.lat);
 
   return (
-    <div className="awrs-dotted-globe-wrap" aria-label="World globe pinned to Korba, Chhattisgarh">
+    <div
+      className={`awrs-dotted-globe-wrap ${isDragging ? 'is-dragging' : ''}`}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
+      title="Drag to rotate globe"
+      aria-label="Interactive rotatable world globe pinned to Korba, Chhattisgarh"
+    >
       <div className="awrs-globe-glow" />
       <svg viewBox="0 0 260 245" className="awrs-dotted-globe-svg">
-        {/* Sphere outline & subtle latitude/longitude arcs */}
         <circle cx="130" cy="128" r="108" fill="rgba(212,84,126,0.035)" stroke="var(--line-border)" strokeWidth="1" />
         <ellipse cx="130" cy="128" rx="108" ry="34" fill="none" stroke="var(--line-subtle)" strokeWidth="0.7" strokeDasharray="3 4" />
         <ellipse cx="130" cy="128" rx="46" ry="108" fill="none" stroke="var(--line-subtle)" strokeWidth="0.7" strokeDasharray="3 4" />
 
-        {/* Landmass dots */}
-        {landDots.map((d, idx) => (
-          <circle
-            key={idx}
-            cx={d.x}
-            cy={d.y}
-            r={d.isIndia ? 1.85 : 1.35}
-            fill={d.isIndia ? 'var(--accent-light)' : 'var(--text-secondary)'}
-            opacity={d.isIndia ? 0.85 : 0.25 + d.cosC * 0.4}
-          />
-        ))}
+        {GLOBAL_DOTS.map((d, idx) => {
+          const pt = projectOrtho(d.lon, d.lat, rot.lon, rot.lat);
+          if (!pt) return null;
+          return (
+            <circle
+              key={idx}
+              cx={pt.x}
+              cy={pt.y}
+              r={d.isIndia ? 1.85 : 1.35}
+              fill={d.isIndia ? 'var(--accent-light)' : 'var(--text-secondary)'}
+              opacity={d.isIndia ? 0.55 + pt.cosC * 0.45 : 0.18 + pt.cosC * 0.45}
+            />
+          );
+        })}
 
-        {/* Korba, Chhattisgarh Pin */}
         {korba && (
-          <g className="awrs-korba-pin">
+          <g className="awrs-korba-pin" style={{ opacity: Math.min(1, korba.cosC * 3) }}>
             <circle cx={korba.x} cy={korba.y} r="10" fill="var(--accent)" opacity="0.25" className="awrs-pin-ping" />
             <circle cx={korba.x} cy={korba.y} r="4.5" fill="var(--accent)" stroke="#FFFFFF" strokeWidth="1.5" />
             <g transform={`translate(${korba.x}, ${korba.y - 16})`}>
