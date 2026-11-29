@@ -18,43 +18,98 @@ function handleSpotlightMove(e) {
   card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
 }
 
+// Simplified real-world continent polygons [lon, lat] for orthographic dotted globe
+const LAND_POLYGONS = [
+  // India + South Asia
+  [[68, 24], [70, 28], [74, 34], [78, 35], [81, 30], [88, 27], [92, 27], [95, 28], [93, 22], [89, 22], [86, 20], [82, 16], [80, 13], [78, 8], [76, 9], [73, 15], [72, 20], [69, 22]],
+  // Eurasia & Middle East
+  [[35, 32], [35, 37], [28, 41], [40, 44], [50, 40], [56, 26], [59, 22], [53, 16], [44, 13], [40, 20], [35, 29]],
+  [[10, 38], [0, 38], [-9, 39], [-5, 48], [5, 53], [15, 55], [25, 60], [32, 68], [60, 70], [95, 73], [130, 71], [160, 64], [140, 52], [130, 42], [122, 38], [120, 25], [108, 20], [105, 10], [100, 14], [96, 17], [92, 22], [88, 27], [78, 35], [70, 36], [62, 35], [52, 36], [42, 40], [28, 42], [18, 45]],
+  // Africa
+  [[-16, 15], [-13, 28], [0, 35], [12, 37], [32, 31], [43, 12], [51, 11], [41, -2], [40, -15], [32, -27], [20, -34], [14, -22], [12, -6], [8, 4], [-5, 5], [-14, 10]],
+  // Australia
+  [[114, -22], [122, -17], [131, -12], [136, -15], [142, -11], [149, -20], [153, -28], [150, -37], [140, -38], [130, -32], [116, -34], [114, -26]],
+  // Southeast Asia Islands (Sumatra/Borneo/Java)
+  [[96, 5], [104, -1], [106, -6], [100, -3]],
+  [[109, 1], [118, 5], [118, -3], [111, -3]],
+];
+
+function pointInPoly(lon, lat, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i][0], yi = poly[i][1];
+    const xj = poly[j][0], yj = poly[j][1];
+    const intersect = yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi + 1e-9) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function projectOrtho(lon, lat, lon0 = 79, lat0 = 18, r = 108, cx = 130, cy = 128) {
+  const rad = Math.PI / 180;
+  const phi = lat * rad;
+  const lam = (lon - lon0) * rad;
+  const phi0 = lat0 * rad;
+  const cosC = Math.sin(phi0) * Math.sin(phi) + Math.cos(phi0) * Math.cos(phi) * Math.cos(lam);
+  if (cosC < 0) return null;
+  const x = cx + r * Math.cos(phi) * Math.sin(lam);
+  const y = cy - r * (Math.cos(phi0) * Math.sin(phi) - Math.sin(phi0) * Math.cos(phi) * Math.cos(lam));
+  return { x, y, cosC };
+}
+
 function DottedGlobe() {
-  // Generate clean latitude/longitude dot-matrix globe points
-  const dots = [];
-  const cx = 130;
-  const cy = 130;
-  const r = 112;
-  for (let lat = -75; lat <= 75; lat += 12) {
-    const phi = (lat * Math.PI) / 180;
-    const ringR = r * Math.cos(phi);
-    const y = cy + r * Math.sin(phi);
-    const count = Math.max(4, Math.round(24 * Math.cos(phi)));
-    for (let i = 0; i < count; i++) {
-      const theta = (i / count) * Math.PI * 2;
-      const x = cx + ringR * Math.sin(theta);
-      const z = Math.cos(theta);
-      if (z > -0.15) {
-        const opacity = 0.15 + Math.max(0, z) * 0.55;
-        dots.push({ x, y, opacity, isAccent: (i + lat) % 7 === 0 && z > 0.35 });
+  // Sample dots across lat/lon grid inside real continent polygons
+  const landDots = [];
+  for (let lat = -50; lat <= 74; lat += 4.2) {
+    const lonStep = 4.2 / Math.max(0.35, Math.cos((lat * Math.PI) / 180));
+    for (let lon = -20; lon <= 165; lon += lonStep) {
+      if (LAND_POLYGONS.some((poly) => pointInPoly(lon, lat, poly))) {
+        const pt = projectOrtho(lon, lat);
+        if (pt) {
+          const isIndia = pointInPoly(lon, lat, LAND_POLYGONS[0]);
+          landDots.push({ ...pt, isIndia });
+        }
       }
     }
   }
 
+  // Exact coordinates for Korba, Chhattisgarh (22.3595° N, 82.7501° E)
+  const korba = projectOrtho(82.7501, 22.3595);
+
   return (
-    <div className="awrs-dotted-globe-wrap" aria-hidden="true">
+    <div className="awrs-dotted-globe-wrap" aria-label="World globe pinned to Korba, Chhattisgarh">
       <div className="awrs-globe-glow" />
-      <svg viewBox="0 0 260 260" className="awrs-dotted-globe-svg">
-        <circle cx="130" cy="130" r="113" fill="rgba(212,84,126,0.03)" stroke="var(--line-subtle)" strokeWidth="1" />
-        {dots.map((d, idx) => (
+      <svg viewBox="0 0 260 245" className="awrs-dotted-globe-svg">
+        {/* Sphere outline & subtle latitude/longitude arcs */}
+        <circle cx="130" cy="128" r="108" fill="rgba(212,84,126,0.035)" stroke="var(--line-border)" strokeWidth="1" />
+        <ellipse cx="130" cy="128" rx="108" ry="34" fill="none" stroke="var(--line-subtle)" strokeWidth="0.7" strokeDasharray="3 4" />
+        <ellipse cx="130" cy="128" rx="46" ry="108" fill="none" stroke="var(--line-subtle)" strokeWidth="0.7" strokeDasharray="3 4" />
+
+        {/* Landmass dots */}
+        {landDots.map((d, idx) => (
           <circle
             key={idx}
             cx={d.x}
             cy={d.y}
-            r={d.isAccent ? 1.8 : 1.3}
-            fill={d.isAccent ? 'var(--accent)' : 'var(--text-secondary)'}
-            opacity={d.opacity}
+            r={d.isIndia ? 1.85 : 1.35}
+            fill={d.isIndia ? 'var(--accent-light)' : 'var(--text-secondary)'}
+            opacity={d.isIndia ? 0.85 : 0.25 + d.cosC * 0.4}
           />
         ))}
+
+        {/* Korba, Chhattisgarh Pin */}
+        {korba && (
+          <g className="awrs-korba-pin">
+            <circle cx={korba.x} cy={korba.y} r="10" fill="var(--accent)" opacity="0.25" className="awrs-pin-ping" />
+            <circle cx={korba.x} cy={korba.y} r="4.5" fill="var(--accent)" stroke="#FFFFFF" strokeWidth="1.5" />
+            <g transform={`translate(${korba.x}, ${korba.y - 16})`}>
+              <rect x="-38" y="-12" width="76" height="17" rx="8.5" fill="var(--bg-surface-0)" stroke="var(--accent)" strokeWidth="1" />
+              <text x="0" y="-0.5" textAnchor="middle" fill="var(--text-heading)" fontSize="8.5" fontWeight="700" fontFamily="var(--font-mono)">
+                Korba, CG
+              </text>
+            </g>
+          </g>
+        )}
       </svg>
     </div>
   );
@@ -249,7 +304,7 @@ EDUCATION
           <div className="spotlight-inner awrs-globe-inner">
             <span className="awrs-micro-kicker">FLEXIBLE WITH TIMEZONES</span>
             <h3 className="awrs-globe-title">
-              Based in Korba, India,{' '}
+              Based in Korba, Chhattisgarh,{' '}
               <span className="awrs-muted-span">available globally</span>
             </h3>
             <DottedGlobe />

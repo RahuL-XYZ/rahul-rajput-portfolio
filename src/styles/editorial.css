@@ -5255,22 +5255,28 @@ textarea:focus-visible {
   position: relative;
   display: flex;
   justify-content: center;
-  margin-top: 14px;
-  margin-bottom: -140px;
+  margin-top: 8px;
+  margin-bottom: -72px;
 }
 
 .awrs-globe-glow {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(212, 84, 126, 0.12) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(212, 84, 126, 0.14) 0%, transparent 65%);
   pointer-events: none;
 }
 
 .awrs-dotted-globe-svg {
-  width: 240px;
-  height: 240px;
+  width: 245px;
+  height: 230px;
   display: block;
+}
+
+.awrs-pin-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: awrs-available-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 /* Row 2: Orbital Row (Available Card + Center Overlapping Watch + Quote Card) */
