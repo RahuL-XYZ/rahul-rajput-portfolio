@@ -58,7 +58,7 @@ export default function EditorialWebShowcase() {
     screenshots: tabletScreens
   };
 
-  const companionWebApps = webApplications.filter(w => w.id !== 'kharcha-paani-admin' && w.id !== 'calcounts-pro-web');
+  const companionWebApps = webApplications.filter(w => w.id !== 'calcounts-pro-web');
 
   const handleOpenScreens = (project, idx = 0) => {
     setModalProject(project);
