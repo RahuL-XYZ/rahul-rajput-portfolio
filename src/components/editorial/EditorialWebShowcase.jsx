@@ -73,7 +73,7 @@ export default function EditorialWebShowcase() {
     <section className="ed-section web-showcase-sec" id="web-projects">
       <div className="web-showcase-inner">
         {/* Section Header */}
-        <div className="web-section-head">
+        <div className="web-section-head reveal-ready">
           <div className="section-eyebrow-pill">
             <Globe size={12} />
             <span>WEB ARCHITECTURE & TABLET SYSTEMS</span>
@@ -85,7 +85,7 @@ export default function EditorialWebShowcase() {
         </div>
 
         {/* 1. Featured Flagship Web Application: Kharcha Paani Web Admin */}
-        <div className="featured-web-card" id="kharcha-admin-card">
+        <div className="featured-web-card reveal-ready reveal-delay-1" id="kharcha-admin-card">
           <div className="featured-web-header">
             <div className="web-brand-group">
               <img 
@@ -200,7 +200,7 @@ export default function EditorialWebShowcase() {
         </div>
 
         {/* 2. Featured Tablet Application: CalCounts Pro */}
-        <div className="featured-web-card tablet-featured" id="calcounts-tablet-card">
+        <div className="featured-web-card tablet-featured reveal-ready reveal-delay-2" id="calcounts-tablet-card">
           <div className="featured-web-header">
             <div className="web-brand-group">
               <img 

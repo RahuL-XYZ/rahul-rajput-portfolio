@@ -64,13 +64,13 @@ EDUCATION
 
   return (
     <section className="ed-section contact-sec" id="contact">
-      <div className="section-head">
+      <div className="section-head reveal-ready">
         <span className="section-kicker">WORK WITH ME</span>
         <h2>Have an ambitious mobile product?<br /><span className="accent-text">Tell me about it.</span></h2>
       </div>
 
       <div className="contact-grid">
-        <div className="contact-info-col">
+        <div className="contact-info-col reveal-ready reveal-delay-1">
           <p className="contact-lead">
             I help teams launch dual-store mobile apps, migrate existing codebases to Clean Architecture, and build reliable real-time Firebase and Stripe integrations. Let's discuss your project.
           </p>
@@ -107,7 +107,7 @@ EDUCATION
           </div>
         </div>
 
-        <div className="contact-form-col">
+        <div className="contact-form-col reveal-ready reveal-delay-2">
           <form className="ed-form" onSubmit={handleSubmit}>
             <div className="form-group">
               <label htmlFor="name">Your name</label>

@@ -175,7 +175,7 @@ export default function HorizontalProjectsShowcase() {
     <section className="ed-section horizontal-work-sec" id="work">
       {/* Section Header */}
       <div className="horizontal-work-header">
-        <div className="horizontal-header-left">
+        <div className="horizontal-header-left reveal-ready">
           <div className="section-eyebrow-pill">
             <Sparkles size={12} />
             <span>THE SHIPPED WORK</span>

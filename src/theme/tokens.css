@@ -7,41 +7,43 @@
 [data-theme="light"] {
   --theme-mode: 'light';
 
-  /* Canvas & Editorial Surfaces */
-  --bg-canvas: #F4F3EE;
+  /* Canvas & Surfaces — Crisp White (awrs.me light) */
+  --bg-canvas: #FFFFFF;
   --bg-surface-0: #FFFFFF;
-  --bg-surface-1: #ECEBE5;
-  --bg-surface-2: #E3E1DA;
-  --bg-surface-trans: rgba(244, 243, 238, 0.88);
-  --bg-callout: #EFECE5;
+  --bg-surface-1: #F5F5F7;
+  --bg-surface-2: #EEEEF2;
+  --bg-surface-trans: rgba(255, 255, 255, 0.85);
+  --bg-callout: #F5F5F7;
   --bg-phone-bezel: #16181D;
 
   /* Inverted Proof & Terminal Canvas */
-  --bg-invert: #111419;
-  --bg-invert-surface: #181C23;
-  --text-invert: #F4F5F7;
-  --text-invert-muted: #9AA0A8;
+  --bg-invert: #070709;
+  --bg-invert-surface: #111114;
+  --text-invert: #F0F0F0;
+  --text-invert-muted: #A1A1AA;
   --line-invert: rgba(255, 255, 255, 0.12);
 
-  /* Primary Editorial Accent: Deep Flutter Cobalt / Warm Ink */
-  --accent: #02569B;
-  --accent-warm: #C2410C;
-  --accent-hover: #01437A;
-  --accent-soft: rgba(2, 86, 155, 0.08);
-  --accent-pill: rgba(2, 86, 155, 0.12);
-  --flutter-blue: #0175C2;
-  --flutter-cyan: #29B6F6;
+  /* Primary Accent (awrs.me Rose / Magenta) */
+  --accent: #D4547E;
+  --accent-light: #E07A9C;
+  --accent-warm: #A83D62;
+  --accent-hover: #A83D62;
+  --accent-glow: rgba(212, 84, 126, 0.28);
+  --accent-soft: rgba(212, 84, 126, 0.09);
+  --accent-pill: rgba(212, 84, 126, 0.14);
+  --flutter-blue: #D4547E;
+  --flutter-cyan: #E07A9C;
 
   /* Text & Typographic Scales */
-  --text-heading: #111317;
-  --text-main: #24282F;
-  --text-secondary: #4D545E;
-  --text-muted: #6C7480;
+  --text-heading: #1A1A2E;
+  --text-main: #1A1A2E;
+  --text-secondary: #4B5563;
+  --text-muted: #6B7280;
 
   /* Lines & Borders */
-  --line-subtle: rgba(18, 20, 24, 0.11);
-  --line-border: rgba(18, 20, 24, 0.22);
-  --line-accent: rgba(2, 86, 155, 0.4);
+  --line-subtle: #E5E7EB;
+  --line-border: #D1D5DB;
+  --line-accent: rgba(212, 84, 126, 0.45);
 
   /* Elevation Shadows */
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
@@ -49,9 +51,9 @@
   --shadow-elevated: 0 16px 48px rgba(0, 0, 0, 0.1);
 
   /* Typography */
-  --font-editorial: 'Anek Latin', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: 'Anek Latin', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Inter', 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'DM Mono', monospace;
 
   /* Spacing Scale */
@@ -64,11 +66,13 @@
   --space-12: 48px;
   --space-16: 64px;
   --space-24: 96px;
+  --section-padding-y: 100px;
 
   /* Radii */
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
   --radius-pill: 9999px;
 
   /* Layout width */
@@ -78,41 +82,43 @@
 [data-theme="dark"] {
   --theme-mode: 'dark';
 
-  /* Dark Obsidian Editorial Surfaces */
-  --bg-canvas: #0E1116;
-  --bg-surface-0: #151921;
-  --bg-surface-1: #1C212B;
-  --bg-surface-2: #242B37;
-  --bg-surface-trans: rgba(14, 17, 22, 0.9);
-  --bg-callout: #191E27;
-  --bg-phone-bezel: #090B0E;
+  /* OLED Black Surfaces (awrs.me dark) */
+  --bg-canvas: #000000;
+  --bg-surface-0: #070707;
+  --bg-surface-1: #0F0F0F;
+  --bg-surface-2: #191919;
+  --bg-surface-trans: rgba(8, 8, 8, 0.82);
+  --bg-callout: #080808;
+  --bg-phone-bezel: #050505;
 
   /* Inverted Proof & Terminal Canvas */
-  --bg-invert: #07090C;
-  --bg-invert-surface: #101319;
-  --text-invert: #F4F5F7;
-  --text-invert-muted: #8E96A2;
-  --line-invert: rgba(255, 255, 255, 0.1);
+  --bg-invert: #050505;
+  --bg-invert-surface: #0C0C0E;
+  --text-invert: #F0F0F0;
+  --text-invert-muted: #A1A1AA;
+  --line-invert: #242424;
 
-  /* Accent */
-  --accent: #38BDF8;
-  --accent-warm: #FB923C;
-  --accent-hover: #7DD3FC;
-  --accent-soft: rgba(56, 189, 248, 0.1);
-  --accent-pill: rgba(56, 189, 248, 0.15);
-  --flutter-blue: #38BDF8;
-  --flutter-cyan: #7DD3FC;
+  /* Primary Accent (awrs.me Rose / Magenta) */
+  --accent: #D4547E;
+  --accent-light: #E07A9C;
+  --accent-warm: #E07A9C;
+  --accent-hover: #E07A9C;
+  --accent-glow: rgba(212, 84, 126, 0.28);
+  --accent-soft: rgba(212, 84, 126, 0.12);
+  --accent-pill: rgba(212, 84, 126, 0.16);
+  --flutter-blue: #D4547E;
+  --flutter-cyan: #E07A9C;
 
   /* Text & Typographic Scales */
-  --text-heading: #F3F5F7;
-  --text-main: #D5DAE1;
-  --text-secondary: #9BA3AF;
-  --text-muted: #6E7785;
+  --text-heading: #F0F0F0;
+  --text-main: #F0F0F0;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
 
   /* Lines & Borders */
-  --line-subtle: rgba(255, 255, 255, 0.1);
-  --line-border: rgba(255, 255, 255, 0.18);
-  --line-accent: rgba(56, 189, 248, 0.4);
+  --line-subtle: #242424;
+  --line-border: #323236;
+  --line-accent: rgba(212, 84, 126, 0.45);
 
   /* Elevation Shadows */
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);

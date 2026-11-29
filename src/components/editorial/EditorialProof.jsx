@@ -1,11 +1,37 @@
-import React from 'react';
-import { CheckCircle2, ShieldCheck, Zap, Smartphone, ExternalLink } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { CheckCircle2 } from 'lucide-react';
 
 export default function EditorialProof() {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.querySelectorAll('.proof-card').forEach(c => c.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    el.querySelectorAll('.proof-card').forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="ed-proof-band" id="proof">
+    <section className="ed-proof-band" id="proof" ref={ref}>
       <div className="proof-inner">
-        <div className="proof-head">
+        <div className="proof-head reveal-ready">
           <span className="proof-kicker">PUBLIC PROOF</span>
           <h2>This work is measured in production, not Figma mockups.</h2>
           <p className="proof-dek">
@@ -39,7 +65,7 @@ export default function EditorialProof() {
           </div>
         </div>
 
-        <div className="proof-verifications">
+        <div className="proof-verifications reveal-ready reveal-delay-2">
           <div className="verify-pill">
             <CheckCircle2 size={16} />
             <span>Google Play Store Verified</span>

@@ -1,92 +1,99 @@
 import React from 'react';
-import { ArrowDown, ArrowUpRight, CheckCircle2, MapPin, Sparkles, Smartphone, Layers } from 'lucide-react';
-import FlutterLogo from '../common/FlutterLogo';
-import rahulImg from '../../assets/rahul_rajput.jpg';
+import { ArrowDown, Sparkles } from 'lucide-react';
 import { usePortfolioMode } from '../../context/PortfolioModeContext';
+
+const HERO_NAME = 'Rahul Rajput';
+
+const MARQUEE_ITEMS_A = [
+  'Software Engineer',
+  'Flutter Specialist',
+  'Mobile App Architect',
+  'Cross-Platform Builder',
+  '17 Store Releases',
+  'Performance Optimizer',
+];
+
+const MARQUEE_ITEMS_B = [
+  'Dart & Riverpod',
+  'Firebase Real-Time',
+  'Stripe & In-App Pay',
+  'Clean Architecture',
+  'iOS & Android Native',
+  '3.8+ Years Production',
+];
+
+function MarqueeTrack({ items, reverse = false }) {
+  const repeated = [...items, ...items, ...items];
+  return (
+    <div className={reverse ? 'hero-marquee-track-reverse' : 'hero-marquee-track'}>
+      {repeated.map((label, idx) => (
+        <span key={idx} className="hero-marquee-item">
+          <span className="hero-marquee-text">{label}</span>
+          <span className="hero-marquee-diamond" aria-hidden="true">◆</span>
+        </span>
+      ))}
+    </div>
+  );
+}
 
 export default function EditorialHero() {
   const { switchToSpiderVerse } = usePortfolioMode();
-  return (
-    <section className="ed-hero" id="hero">
-      <div className="ed-hero-copy">
-        <div className="ed-eyebrow">
-          <FlutterLogo size={14} />
-          <span>FLUTTER & MOBILE CRAFT / 2022 — 2026</span>
-          <span className="eyebrow-dot">·</span>
-          <span>9 PLAY STORE · 8 APP STORE RELEASES</span>
-        </div>
 
-        <h1 className="hero-disp">
-          <span>Cross-platform mobile apps</span>
-          <span>engineered for <span className="accent-text">production stability.</span></span>
+  return (
+    <section className="ed-hero awrs-hero" id="hero">
+      {/* Subtle radial glow & grid backdrop */}
+      <div className="awrs-hero-bg" aria-hidden="true" />
+
+      {/* Two Diagonal Crossing Marquee Ribbons (awrs.me signature) */}
+      <div className="hero-marquee-layer" aria-hidden="true">
+        <div className="hero-marquee-strip strip-a">
+          <MarqueeTrack items={MARQUEE_ITEMS_A} />
+        </div>
+        <div className="hero-marquee-strip strip-b">
+          <MarqueeTrack items={MARQUEE_ITEMS_B} reverse />
+        </div>
+      </div>
+
+      {/* Centered Hero Name & Role Stage */}
+      <div className="awrs-hero-inner awrs-hero-stage">
+        <p className="hero-greeting">Hi, I&apos;m</p>
+        <span className="hero-greeting-line" aria-hidden="true" />
+
+        <h1 className="hero-name" aria-label={HERO_NAME}>
+          {HERO_NAME.split('').map((char, i) => (
+            <span
+              key={i}
+              className="hero-char"
+              style={{ animationDelay: `${0.18 + i * 0.045}s` }}
+            >
+              {char === ' ' ? '\u00A0' : char}
+            </span>
+          ))}
         </h1>
 
-        <p className="hero-sub">
-          Flutter Developer with <strong>3.8+ years of production experience</strong>. Delivered 9 live releases on Google Play and 8 on the Apple App Store with Clean Architecture, Riverpod state management, and real-time Firebase backends.
+        <p className="hero-tagline">
+          Software Engineer &amp; Flutter Mobile Developer
         </p>
 
-        <div className="hero-ctas">
+        <p className="hero-sub awrs-hero-sub">
+          3.8+ years building &amp; shipping production mobile apps — 9 on Google Play and 8 on the Apple App Store with Clean Architecture, Riverpod, and Firebase.
+        </p>
+
+        <div className="hero-ctas awrs-hero-ctas">
           <a href="#work" className="btn-primary">
             Explore Shipped Apps <ArrowDown size={15} />
           </a>
           <a href="#contact" className="btn-secondary">
             Get in touch
           </a>
-        </div>
-      </div>
-
-      <div className="ed-hero-aside">
-        <div className="credential-card">
-          <div className="card-topline">
-            <span className="card-badge">PRODUCTION MOBILE ENGINEER</span>
-            <span className="status-live">● Available for hire</span>
-          </div>
-
-          <div className="card-profile-header">
-            <img 
-              src={rahulImg}
-              alt="Rahul Rajput - Flutter Developer"
-              className="card-avatar-img"
-              onClick={switchToSpiderVerse}
-              style={{ cursor: 'pointer' }}
-              title="Click avatar to explore interactive Multiverse Mode"
-              role="button"
-              tabIndex={0}
-              aria-label="Toggle interactive Multiverse Mode"
-            />
-            <div className="card-bio">
-              <h3>Rahul Rajput</h3>
-              <p className="card-role">Specialized Flutter & Mobile Developer</p>
-              <div className="card-loc">
-                <MapPin size={13} />
-                <span>Korba, Chhattisgarh · Remote & Relocation Ready</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="card-stats-grid">
-            <div className="stat-box">
-              <strong className="stat-val">09</strong>
-              <span className="stat-lbl">Play Store Apps</span>
-            </div>
-            <div className="stat-box">
-              <strong className="stat-val">08</strong>
-              <span className="stat-lbl">App Store Releases</span>
-            </div>
-            <div className="stat-box">
-              <strong className="stat-val">3.8+</strong>
-              <span className="stat-lbl">Years In Dart</span>
-            </div>
-          </div>
-
-          <div className="card-footer-chips">
-            <span>Flutter</span>
-            <span>Dart</span>
-            <span>Riverpod</span>
-            <span>Firebase</span>
-            <span>Stripe</span>
-            <span>Clean Arch</span>
-          </div>
+          <button
+            type="button"
+            onClick={switchToSpiderVerse}
+            className="btn-secondary awrs-lab-btn"
+            title="Explore Interactive 3D Multiverse Mode"
+          >
+            <Sparkles size={14} /> <span>3D Lab</span>
+          </button>
         </div>
       </div>
     </section>
