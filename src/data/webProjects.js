@@ -1,6 +1,4 @@
 import calcountsProLogo from '../assets/projects/calcounts_pro_logo.png';
-import hiregrowwLogo from '../assets/projects/hiregroww_logo.png';
-import baurowLogo from '../assets/projects/baurow_logo.png';
 
 import kharchaPaaniScreen from '../assets/projects/kharcha_paani_admin_screen.png';
 import calcountsPro1 from '../assets/projects/calcounts_pro_screen_1.png';
@@ -55,46 +53,6 @@ export const webApplications = [
     liveUrl: 'https://play.google.com/store/apps/details?id=com.codiant.calcountsinstructor&hl=en_IN',
     githubUrl: null,
     status: 'Live on Google Play'
-  },
-  {
-    id: 'hiregroww-portal',
-    name: 'HireGroww — Multilingual Recruitment Portal',
-    tagline: 'Enterprise Candidate Evaluation & Hiring Workflows',
-    category: 'Web Application & HR Portal',
-    number: 'W-03',
-    color: '#10B981',
-    accent: '#047857',
-    logo: hiregrowwLogo,
-    browserUrl: 'portal.hiregroww.com/recruiter/candidates',
-    role: 'Frontend & API Integration Engineer',
-    impact: 'Automated candidate screening workflows and structured video interview reviews across multiple regional Indian languages.',
-    description: 'Built scalable web portal interfaces and RESTful data pipelines for recruiter management, candidate video interview recording reviews, localized language selection, and status progression stages from applicant to hire.',
-    stack: ['Web Application', 'RESTful APIs', 'Video Capture Workflows', 'i18n Localization', 'JWT Auth', 'State Management'],
-    metrics: 'Multilingual i18n · End-to-End Candidate Tracking Pipeline',
-    screenshots: [],
-    liveUrl: 'https://play.google.com/store/apps/details?id=com.app.hiregroww&hl=en_IN',
-    githubUrl: null,
-    status: 'Live Production'
-  },
-  {
-    id: 'baurow-portal',
-    name: 'Baurow — Marketplace Web & Ops Platform',
-    tagline: 'Item Catalog, Conflict Resolution & Stripe Escrow Oversight',
-    category: 'Marketplace Operations',
-    number: 'W-04',
-    color: '#06B6D4',
-    accent: '#0E7490',
-    logo: baurowLogo,
-    browserUrl: 'ops.baurow.com/rentals/escrow-ledger',
-    role: 'Web Operations & Payments Integration',
-    impact: 'Administered peer-to-peer equipment rental inventory, escrow deposit protection, date conflict resolution, and Stripe payments verification.',
-    description: 'Developed administrative operations and companion web workflows for peer-to-peer equipment rental management. Integrated Stripe escrow payments ledger, real-time booking scheduling conflict checks, and renter verification audits.',
-    stack: ['Web Platform', 'Firebase Cloud Functions', 'Stripe Connect', 'Escrow Ledger', 'Real-Time Sync'],
-    metrics: 'Stripe Escrow Workflows · Live Booking Conflict Checks',
-    screenshots: [],
-    liveUrl: 'https://apps.apple.com/in/app/baurow/id6478005152',
-    githubUrl: null,
-    status: 'Live Production'
   },
   {
     id: 'rahul-portfolio-web',
