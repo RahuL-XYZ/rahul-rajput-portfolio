@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Apple, 
   Smartphone, 
@@ -8,34 +8,43 @@ import {
   Pause, 
   Play, 
   Sparkles,
-  Maximize2
+  Maximize2,
+  LayoutGrid,
+  X
 } from 'lucide-react';
 import { projects } from '../../data/projects';
 import ScreenshotModal from './ScreenshotModal';
+import AppDetailModal from './AppDetailModal';
 
 export default function HorizontalProjectsShowcase() {
-  const [filter, setFilter] = useState('all');
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [modalProject, setModalProject] = useState(null);
   const [modalIndex, setModalIndex] = useState(0);
+  const [showAllModal, setShowAllModal] = useState(false);
+  const [detailProject, setDetailProject] = useState(null);
 
-  // Exclude Kharcha Paani (displayed exclusively in the dedicated Web Projects / Admin section)
-  const mobileProjects = projects.filter((p) => p.id !== 'kharcha-paani');
+  useEffect(() => {
+    if (!showAllModal) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setShowAllModal(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [showAllModal]);
 
-  const dualCount = mobileProjects.filter(p => p.playStore && p.appStore).length;
-  const aiCount = mobileProjects.filter(p => p.category.includes('AI') || p.stack.some(s => s.toLowerCase().includes('ai'))).length;
-
-  const filteredProjects = mobileProjects.filter((p) => {
-    if (filter === 'dual') return p.playStore && p.appStore;
-    if (filter === 'ai') return p.category.includes('AI') || p.stack.some(s => s.toLowerCase().includes('ai'));
-    return true;
-  });
+  // Exclude CalCounts Pro tablet app (displayed in the dedicated Web & Tablet Systems section)
+  const mobileProjects = projects.filter((p) => p.id !== 'calcounts-pro');
 
   // Ensure each track has enough cards to cleanly fill any screen resolution before looping
-  const displayProjects = filteredProjects.length > 0 && filteredProjects.length < 6
-    ? [...filteredProjects, ...filteredProjects]
-    : filteredProjects;
+  const displayProjects = mobileProjects.length > 0 && mobileProjects.length < 6
+    ? [...mobileProjects, ...mobileProjects]
+    : mobileProjects;
 
   const handleOpenModal = (project, idx = 0) => {
     setModalProject(project);
@@ -78,9 +87,13 @@ export default function HorizontalProjectsShowcase() {
               <span className="hz-verified-badge dual">
                 <CheckCircle2 size={11} /> Dual Store
               </span>
-            ) : (
+            ) : (p.appStoreUrl || p.playStoreUrl) ? (
               <span className="hz-verified-badge">
                 <CheckCircle2 size={11} /> Live Store
+              </span>
+            ) : (
+              <span className="hz-verified-badge">
+                <Smartphone size={11} /> Flutter App
               </span>
             )}
           </div>
@@ -190,33 +203,25 @@ export default function HorizontalProjectsShowcase() {
           </p>
         </div>
 
-        {/* Controls: Filter Chips + Auto-Scroll Pause/Resume */}
+        {/* Controls: All Apps Badge + See All + Auto-Scroll Pause/Resume */}
         <div className="horizontal-header-controls">
-          <div className="horizontal-filters" role="group" aria-label="Filter mobile projects">
-            <button
-              type="button"
-              className={`hz-filter-btn ${filter === 'all' ? 'active' : ''}`}
-              onClick={() => setFilter('all')}
-            >
+          <div className="horizontal-filters" role="group" aria-label="Mobile projects count">
+            <span className="hz-filter-btn active">
               All Apps ({mobileProjects.length})
-            </button>
-            <button
-              type="button"
-              className={`hz-filter-btn ${filter === 'dual' ? 'active' : ''}`}
-              onClick={() => setFilter('dual')}
-            >
-              Dual Store ({dualCount})
-            </button>
-            <button
-              type="button"
-              className={`hz-filter-btn ${filter === 'ai' ? 'active' : ''}`}
-              onClick={() => setFilter('ai')}
-            >
-              AI & Health ({aiCount})
-            </button>
+            </span>
           </div>
 
           <div className="horizontal-action-group">
+            <button
+              type="button"
+              className="hz-ctrl-btn see-all"
+              onClick={() => setShowAllModal(true)}
+              title="See all mobile applications"
+              aria-label="See all mobile applications"
+            >
+              <LayoutGrid size={14} />
+              <span>See All ({mobileProjects.length})</span>
+            </button>
             <button
               type="button"
               className={`hz-ctrl-btn ${isPaused ? 'paused' : ''}`}
@@ -261,6 +266,91 @@ export default function HorizontalProjectsShowcase() {
           </div>
         </div>
       </div>
+
+      {/* See All Apps Popup Modal */}
+      {showAllModal && (
+        <div
+          className="all-apps-modal-overlay"
+          onClick={() => setShowAllModal(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="all-apps-modal-title"
+        >
+          <div className="all-apps-modal-box" onClick={(e) => e.stopPropagation()}>
+            <div className="all-apps-modal-header">
+              <div>
+                <span className="all-apps-modal-kicker">SHIPPED MOBILE PORTFOLIO</span>
+                <h3 id="all-apps-modal-title" className="all-apps-modal-title">
+                  All Mobile Applications ({mobileProjects.length})
+                </h3>
+              </div>
+              <button
+                type="button"
+                className="all-apps-modal-close"
+                onClick={() => setShowAllModal(false)}
+                aria-label="Close all apps popup"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="all-apps-modal-body">
+              <div className="all-apps-grid">
+                {mobileProjects.map((p) => {
+                  const isDualStore = p.appStoreUrl && p.playStoreUrl;
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      className="all-apps-item"
+                      onClick={() => {
+                        setShowAllModal(false);
+                        setDetailProject(p);
+                      }}
+                    >
+                      <div className="all-apps-logo-wrap">
+                        {p.logo ? (
+                          <img
+                            src={p.logo}
+                            alt={`${p.name} Logo`}
+                            className="all-apps-logo"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <Smartphone size={22} />
+                        )}
+                      </div>
+                      <div className="all-apps-info">
+                        <span className="all-apps-name">{p.name}</span>
+                        <span className="all-apps-cat">{p.category}</span>
+                      </div>
+                      <span className={`all-apps-badge ${isDualStore ? 'dual' : ''}`}>
+                        {isDualStore ? 'Dual Store' : (p.appStoreUrl || p.playStoreUrl) ? 'Live Store' : 'Flutter App'}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* App Detail Modal */}
+      {detailProject && (
+        <AppDetailModal
+          project={detailProject}
+          onClose={() => setDetailProject(null)}
+          onBackToList={() => {
+            setDetailProject(null);
+            setShowAllModal(true);
+          }}
+          onOpenScreenshot={(proj, idx) => {
+            setDetailProject(null);
+            handleOpenModal(proj, idx);
+          }}
+        />
+      )}
 
       {/* Global Screenshot Lightbox Modal */}
       {modalProject && (
