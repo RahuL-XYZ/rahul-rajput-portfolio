@@ -1,5 +1,5 @@
 import React from 'react';
-import { Smartphone, Zap, Sparkles, CheckCircle2, Flame, ShieldAlert } from 'lucide-react';
+import { CheckCircle2, Flame, ShieldAlert } from 'lucide-react';
 import GlitchText from '../ui/GlitchText';
 import HolographicCard from '../ui/HolographicCard';
 import FlutterLogo from '../common/FlutterLogo';

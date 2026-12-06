@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ShieldAlert } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import MagneticButton from '../ui/MagneticButton';
 import SoundToggle from '../ui/SoundToggle';
 import UniverseSwitcher from '../ui/UniverseSwitcher';

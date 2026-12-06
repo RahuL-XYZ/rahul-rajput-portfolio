@@ -56,9 +56,7 @@ export function PortfolioModeProvider({ children }) {
   return (
     <PortfolioModeContext.Provider
       value={{
-        viewMode,
         isEditorial: viewMode === 'editorial',
-        isSpiderVerse: viewMode === 'spiderverse',
         switchToSpiderVerse,
         switchToEditorial,
         isTransitioning

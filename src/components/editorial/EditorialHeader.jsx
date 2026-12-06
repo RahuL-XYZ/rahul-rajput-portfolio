@@ -18,7 +18,7 @@ function getTimeGreeting() {
   return { emoji: '🌙', text: 'Good Night' };
 }
 
-export default function EditorialHeader({ theme, isDark, onToggleTheme }) {
+export default function EditorialHeader({ isDark, onToggleTheme }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState('hero');
   const [expanded, setExpanded] = useState(false);

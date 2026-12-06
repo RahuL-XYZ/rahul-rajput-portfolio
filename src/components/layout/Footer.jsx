@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Heart, Terminal } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import '../../styles/footer.css';
 
 export default function Footer() {
@@ -17,7 +17,7 @@ export default function Footer() {
             "With great code comes great applications."
           </span>
           <p className="sv-footer-copy">
-            Designed & Engineered with React, Three.js, GSAP & Flutter passion.
+            Built with React and Vite.
           </p>
         </div>
 

@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Terminal as TerminalIcon, Send } from 'lucide-react';
 import GlitchText from '../ui/GlitchText';
 import { terminalCommands } from '../../data/terminal';
 import { useUniverse } from '../../context/UniverseContext';

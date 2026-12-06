@@ -31,7 +31,6 @@ export default function EditorialPortfolio() {
       </a>
 
       <EditorialHeader
-        theme={theme}
         isDark={isDark}
         onToggleTheme={toggleTheme}
       />

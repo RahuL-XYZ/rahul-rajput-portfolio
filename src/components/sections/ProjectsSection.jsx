@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ExternalLink, Smartphone, Tablet, Globe, Lock, X, Layers, ShieldCheck, ChevronRight } from 'lucide-react';
+import { ExternalLink, Smartphone, Tablet, Globe, Lock, X, ChevronRight } from 'lucide-react';
 import GlitchText from '../ui/GlitchText';
 import MagneticButton from '../ui/MagneticButton';
 import { projects } from '../../data/projects';

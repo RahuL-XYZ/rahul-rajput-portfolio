@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Download, ShieldCheck, Activity, Smartphone, Cpu, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Download, ShieldCheck } from 'lucide-react';
 import MagneticButton from '../ui/MagneticButton';
 import GlitchText from '../ui/GlitchText';
 import FlutterLogo from '../common/FlutterLogo';

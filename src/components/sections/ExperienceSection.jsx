@@ -1,5 +1,5 @@
 import React from 'react';
-import { Briefcase, GraduationCap, ChevronRight } from 'lucide-react';
+import { GraduationCap } from 'lucide-react';
 import GlitchText from '../ui/GlitchText';
 import { experiences, education } from '../../data/experience';
 import { useUniverse } from '../../context/UniverseContext';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Sparkles, Terminal, Layers, Smartphone, Coffee, ShieldCheck } from 'lucide-react';
+import { MapPin, Sparkles, Layers, Smartphone, Coffee, ShieldCheck } from 'lucide-react';
 import FlutterLogo from '../common/FlutterLogo';
 import { usePortfolioMode } from '../../context/PortfolioModeContext';
 

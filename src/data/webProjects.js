@@ -75,37 +75,3 @@ export const webApplications = [
     status: 'Active / Shipped'
   }
 ];
-
-export const toolsAndOther = [
-  {
-    id: 'decision-simulator',
-    name: 'Mobile Decision Simulator',
-    tagline: 'Interactive Architectural Evaluation Tool',
-    category: 'Interactive Web Tool',
-    number: 'T-01',
-    description: 'In-browser interactive simulator embedded in the portfolio demonstrating real-time trade-off matrix evaluation between Riverpod vs BLoC, Clean Architecture vs MVC, and offline SQLite synchronization.',
-    stack: ['React State Machine', 'Interactive DOM', 'Algorithm Engine', 'Micro-Animations'],
-    badge: 'Interactive Demo Below'
-  },
-  {
-    id: 'cloud-functions-pipeline',
-    name: 'Cloud Functions & FCM Dispatch Engine',
-    tagline: 'Serverless Automation & Webhook Ingestion',
-    category: 'Backend & Cloud Services',
-    number: 'T-02',
-    description: 'Serverless backend microservices running on Firebase Cloud Functions and Node.js. Dispatches high-throughput FCM push notifications, schedules daily routine reminders, and handles Stripe payment webhooks with idempotency.',
-    stack: ['Node.js', 'Firebase Cloud Functions', 'FCM Push API', 'Stripe Webhooks', 'NoSQL Firestore'],
-    badge: 'Production Backend'
-  },
-
-  {
-    id: 'clean-arch-boilerplate',
-    name: 'Flutter Clean Architecture & Riverpod Starter Kit',
-    tagline: 'Production Architecture Template for Flutter',
-    category: 'Developer Tooling / Starter Kit',
-    number: 'T-04',
-    description: 'A modular starter template with clear layer separation (Domain, Data, Presentation), Dio network interceptors, and Riverpod dependency injection with code generation.',
-    stack: ['Clean Architecture', 'Riverpod 2.x', 'Dio Interceptors', 'Freezed', 'AutoRoute'],
-    badge: 'Developer Tool'
-  }
-];
