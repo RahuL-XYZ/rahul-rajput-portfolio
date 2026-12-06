@@ -49,7 +49,6 @@ export default function EditorialFooter() {
 
       <div className="footer-meta-row awrs-footer-bottom">
         <span>© 2026 Rahul Rajput</span>
-        <span>Built with <FlutterLogo size={12} className="inline-logo" /> Flutter &amp; React Craft</span>
         <span>9 Play Store · 8 App Store Releases</span>
       </div>
     </footer>

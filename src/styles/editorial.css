@@ -1833,11 +1833,6 @@ textarea:focus-visible {
   font-family: var(--font-mono);
 }
 
-.inline-logo {
-  vertical-align: -2px;
-  margin: 0 2px;
-}
-
 /* ==========================================================================
    RESPONSIVE DESIGN (TABLETS & MOBILE)
    ========================================================================== */
@@ -3473,19 +3468,6 @@ textarea:focus-visible {
   gap: 12px;
 }
 
-.awrs-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 10px 6px 4px;
-  font-family: var(--font-editorial);
-  font-weight: 800;
-  font-size: 14px;
-  color: var(--text-heading);
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
 .awrs-nav-links {
   display: flex;
   align-items: center;
@@ -3543,6 +3525,10 @@ textarea:focus-visible {
 @media (max-width: 780px) {
   .awrs-nav-links {
     display: none;
+  }
+  .awrs-nav-actions {
+    padding-left: 0;
+    border-left: 0;
   }
   .awrs-mobile-btn {
     display: grid !important;

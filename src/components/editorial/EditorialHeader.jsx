@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Sun, Moon, Github, Menu, X } from 'lucide-react';
-import FlutterLogo from '../common/FlutterLogo';
 
 const NAV_LINKS = [
   { href: '#hero', id: 'hero', label: 'Home' },
@@ -70,11 +69,6 @@ export default function EditorialHeader({ theme, isDark, onToggleTheme }) {
           </button>
         ) : (
           <div className="awrs-nav-inner awrs-nav-fade-in">
-            <a href="#hero" className="awrs-brand" aria-label="Rahul Rajput Home">
-              <FlutterLogo size={16} />
-              <span className="awrs-brand-name">RR</span>
-            </a>
-
             <nav className="awrs-nav-links" aria-label="Main Navigation">
               {NAV_LINKS.map(({ href, id, label }) => (
                 <a
