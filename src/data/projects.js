@@ -8,6 +8,7 @@ import hiregrowwLogo from '../assets/projects/hiregroww_logo.png';
 import fitterloopLogo from '../assets/projects/fitterloop_logo.png';
 import glowpeerLogo from '../assets/projects/glowpeer_logo.png';
 import kharchaPaaniLogo from '../assets/projects/kharcha_paani_logo.png';
+import mindspaceLogo from '../assets/projects/mindspace_logo.png';
 
 // Screenshots
 import baurow1 from '../assets/projects/baurow_screen_1.png';
@@ -346,6 +347,26 @@ export const projects = [
     stack: ['Flutter', 'Dart', 'Riverpod', 'Cloud Firestore', 'Debt Minimization Algorithm', 'Firebase Auth', 'Charts & Analytics'],
     icon: '💰',
     metrics: 'Cloud Firestore Real-Time Sync · Minimum Debt Settlement Algorithm',
+    playStore: false,
+    appStore: false
+  },
+  {
+    id: 'mindspace',
+    name: 'Mindspace',
+    category: 'Mental Wellness',
+    type: 'Flutter Mobile App · iOS & Android',
+    number: '11',
+    color: '#A78BFA',
+    accent: '#7C3AED',
+    logo: mindspaceLogo,
+    screenshots: [],
+    packageId: 'com.mindspace.mindspace',
+    releaseLabel: 'Personal Project',
+    description: 'A local-first wellness app for mood check-ins, daily journaling, and guided thought reframing. It also includes breathing and grounding exercises, sleep and habit tracking, and charts for mood trends, emotions, and triggers.',
+    impact: 'Hive keeps entries available offline. Users can sign in to enable optional backup and sync across devices with Cloud Firestore.',
+    stack: ['Flutter', 'Dart', 'Riverpod', 'Hive', 'GoRouter', 'Firebase Auth', 'Cloud Firestore', 'fl_chart'],
+    icon: 'M',
+    metrics: 'Six-step thought reframing · Mood and trigger insights · Optional cloud sync',
     playStore: false,
     appStore: false
   }

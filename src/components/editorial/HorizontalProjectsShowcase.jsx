@@ -63,7 +63,7 @@ export default function HorizontalProjectsShowcase() {
       <div 
         key={uniqueKey}
         className="horizontal-project-card"
-        onClick={() => handleOpenModal(p, 0)}
+        onClick={() => primaryScreen ? handleOpenModal(p, 0) : setDetailProject(p)}
       >
         {/* Card Top Brand Info */}
         <div className="hz-card-head">
@@ -118,7 +118,7 @@ export default function HorizontalProjectsShowcase() {
             <div className="hz-hover-overlay">
               <div className="hz-hover-pill">
                 <Maximize2 size={13} />
-                <span>View Gallery ({p.screenshots?.length || 0})</span>
+                <span>{primaryScreen ? `View Gallery (${p.screenshots.length})` : 'View Details'}</span>
               </div>
             </div>
           </div>
@@ -164,11 +164,11 @@ export default function HorizontalProjectsShowcase() {
               </a>
             )}
             {!p.appStoreUrl && !p.playStoreUrl && (
-              <span className="hz-enterprise-label">Enterprise Deployment</span>
+              <span className="hz-enterprise-label">{p.releaseLabel || 'Enterprise Deployment'}</span>
             )}
           </div>
 
-          {p.screenshots && p.screenshots.length > 0 && (
+          {primaryScreen ? (
             <button
               type="button"
               className="hz-gallery-trigger"
@@ -177,6 +177,15 @@ export default function HorizontalProjectsShowcase() {
             >
               <Images size={13} />
               <span>{p.screenshots.length} Screens</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="hz-gallery-trigger"
+              onClick={() => setDetailProject(p)}
+              aria-label={`View ${p.name} details`}
+            >
+              <span>View Details</span>
             </button>
           )}
         </div>
@@ -191,15 +200,15 @@ export default function HorizontalProjectsShowcase() {
         <div className="horizontal-header-left reveal-ready">
           <div className="section-eyebrow-pill">
             <Sparkles size={12} />
-            <span>THE SHIPPED WORK</span>
+            <span>MOBILE PORTFOLIO</span>
             <span className="eyebrow-dot">·</span>
             <span>17 STORE RELEASES</span>
           </div>
           <h2 className="horizontal-main-title">
-            Production Mobile Applications.
+            Mobile Applications.
           </h2>
           <p className="horizontal-main-subtitle">
-            Continuous showcase of shipped Flutter applications across Apple App Store and Google Play Console.
+            Flutter projects and apps released on the App Store and Google Play.
           </p>
         </div>
 
@@ -279,7 +288,7 @@ export default function HorizontalProjectsShowcase() {
           <div className="all-apps-modal-box" onClick={(e) => e.stopPropagation()}>
             <div className="all-apps-modal-header">
               <div>
-                <span className="all-apps-modal-kicker">SHIPPED MOBILE PORTFOLIO</span>
+                <span className="all-apps-modal-kicker">MOBILE PORTFOLIO</span>
                 <h3 id="all-apps-modal-title" className="all-apps-modal-title">
                   All Mobile Applications ({mobileProjects.length})
                 </h3>
