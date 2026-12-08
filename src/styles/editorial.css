@@ -5168,6 +5168,33 @@ textarea:focus-visible {
   color: var(--text-secondary);
 }
 
+.shot-modal-card {
+  max-width: 780px;
+  max-height: 90dvh;
+}
+
+.shot-modal-body {
+  gap: 12px;
+  overscroll-behavior: contain;
+}
+
+.shot-modal-body .app-detail-thumbs {
+  flex-shrink: 0;
+}
+
+.shot-img-container {
+  min-width: 0;
+}
+
+.shot-modal-img {
+  display: block;
+  max-width: 100%;
+  max-height: 59vh;
+  max-height: 59dvh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}
+
 @media (max-width: 720px) {
   .app-detail-modal-overlay {
     padding: 12px;
@@ -5185,5 +5212,8 @@ textarea:focus-visible {
   }
   .app-detail-screen-img {
     max-height: 240px;
+  }
+  .shot-modal-img {
+    max-height: 54dvh;
   }
 }

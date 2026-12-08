@@ -68,6 +68,14 @@ import kharcha3 from '../assets/projects/kharcha_paani_screen_3.jpg';
 import kharcha4 from '../assets/projects/kharcha_paani_screen_4.jpg';
 import kharcha5 from '../assets/projects/kharcha_paani_screen_5.jpg';
 
+import mindspaceHome from '../assets/projects/mindspace/mindspace-home-mood-check-in.webp';
+import mindspaceJournal from '../assets/projects/mindspace/mindspace-thought-journal.webp';
+import mindspaceInsights from '../assets/projects/mindspace/mindspace-mood-insights.webp';
+import mindspaceSleep from '../assets/projects/mindspace/mindspace-sleep-tracker.webp';
+import mindspaceBreathing from '../assets/projects/mindspace/mindspace-guided-breathing.webp';
+import mindspaceSoundscapes from '../assets/projects/mindspace/mindspace-soundscapes-library.webp';
+import mindspacePlayer from '../assets/projects/mindspace/mindspace-ocean-waves-player.webp';
+
 export const projects = [
   {
     id: 'baurow',
@@ -359,14 +367,22 @@ export const projects = [
     color: '#A78BFA',
     accent: '#7C3AED',
     logo: mindspaceLogo,
-    screenshots: [],
+    screenshots: [
+      { src: mindspaceHome, title: 'Home & Mood Check-In', caption: 'Log how you feel, read a daily affirmation, or jump into journaling and breathing.' },
+      { src: mindspaceJournal, title: 'Thought Journal', caption: 'Search and filter thoughts, review common triggers, and compare intensity before and after reframing.' },
+      { src: mindspaceInsights, title: 'Mood Insights', caption: 'See how often you logged each mood, how mood scores changed over time, and which emotions came up most.' },
+      { src: mindspaceSleep, title: 'Sleep Tracker', caption: 'Log bedtime, wake time, and sleep quality, then compare sleep duration with mood.' },
+      { src: mindspaceBreathing, title: 'Guided Breathing', caption: 'Follow a visual countdown for Box, 4-7-8, Slow, or a custom breathing pattern.' },
+      { src: mindspaceSoundscapes, title: 'Soundscapes Library', caption: 'Browse ambient sounds by category and save favorites for later.' },
+      { src: mindspacePlayer, title: 'Ocean Waves Player', caption: 'Loop the track, adjust the volume, or set a sleep timer that fades out playback.' }
+    ],
     packageId: 'com.mindspace.mindspace',
     releaseLabel: 'Personal Project',
-    description: 'A local-first wellness app for mood check-ins, daily journaling, and guided thought reframing. It also includes breathing and grounding exercises, sleep and habit tracking, and charts for mood trends, emotions, and triggers.',
+    description: 'Mindspace is a local-first wellness app for mood check-ins, daily reflections, and guided six-step thought reframing. Track sleep and habit streaks, see patterns in moods, emotions, and triggers, or take a break with guided breathing and grounding exercises. The Soundscapes library includes offline ambient audio with background playback, favorites, looping, and a customizable sleep timer.',
     impact: 'Hive keeps entries available offline. Users can sign in to enable optional backup and sync across devices with Cloud Firestore.',
-    stack: ['Flutter', 'Dart', 'Riverpod', 'Hive', 'GoRouter', 'Firebase Auth', 'Cloud Firestore', 'fl_chart'],
+    stack: ['Flutter', 'Dart', 'Riverpod', 'Hive', 'GoRouter', 'Firebase Auth', 'Cloud Firestore', 'fl_chart', 'just_audio', 'audio_service'],
     icon: 'M',
-    metrics: 'Six-step thought reframing · Mood and trigger insights · Optional cloud sync',
+    metrics: 'Six-step thought reframing · Mood and sleep insights · Offline soundscapes',
     playStore: false,
     appStore: false
   }

@@ -1,13 +1,12 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useId } from 'react';
 import { X, ChevronLeft, ChevronRight, Apple, Smartphone, ExternalLink } from 'lucide-react';
 
 export default function ScreenshotModal({ project, activeIndex, onClose, onIndexChange }) {
-  if (!project || !project.screenshots || project.screenshots.length === 0) return null;
-
-  const currentScreen = project.screenshots[activeIndex] || project.screenshots[0];
-  const total = project.screenshots.length;
+  const titleId = useId();
+  const total = project?.screenshots?.length || 0;
 
   useEffect(() => {
+    if (!total) return;
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowRight') onIndexChange((activeIndex + 1) % total);
@@ -17,85 +16,97 @@ export default function ScreenshotModal({ project, activeIndex, onClose, onIndex
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeIndex, total, onClose, onIndexChange]);
 
+  if (!total) return null;
+  const currentScreen = project.screenshots[activeIndex] || project.screenshots[0];
+
   return (
-    <div className="shot-modal-overlay" onClick={onClose} role="dialog" aria-modal="true">
-      <div className="shot-modal-card" onClick={(e) => e.stopPropagation()}>
-        <button type="button" className="shot-modal-close" onClick={onClose} aria-label="Close modal">
-          <X size={20} />
-        </button>
-
-        <div className="shot-modal-header">
+    <div
+      className="app-detail-modal-overlay shot-modal-overlay"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+    >
+      <div className="app-detail-modal-box shot-modal-card" onClick={(e) => e.stopPropagation()}>
+        <div className="app-detail-header">
           <div>
-            <span className="shot-modal-kicker">{project.type} · {project.name}</span>
-            <h3 className="shot-modal-title">{currentScreen.title}</h3>
-            <p className="shot-modal-caption">{currentScreen.caption}</p>
+            <span className="app-detail-category">{project.name}</span>
+            <h3 id={titleId} className="app-detail-title shot-modal-title">{currentScreen.title}</h3>
+            <p className="app-detail-type">{currentScreen.caption}</p>
           </div>
-          <div className="shot-modal-counter">
-            {activeIndex + 1} / {total}
-          </div>
+          <button type="button" className="app-detail-close-btn" onClick={onClose} aria-label="Close modal">
+            <X size={20} />
+          </button>
         </div>
 
-        <div className="shot-modal-viewer">
+        <div className="app-detail-body shot-modal-body" data-lenis-prevent>
+          <div className="app-detail-viewer">
+            {total > 1 && (
+              <button
+                type="button"
+                className="app-detail-nav"
+                onClick={() => onIndexChange((activeIndex - 1 + total) % total)}
+                aria-label="Previous screenshot"
+              >
+                <ChevronLeft size={24} />
+              </button>
+            )}
+
+            <div className="shot-img-container">
+              <img
+                src={currentScreen.src}
+                alt={`${project.name} - ${currentScreen.title}`}
+                className="shot-modal-img"
+              />
+            </div>
+
+            {total > 1 && (
+              <button
+                type="button"
+                className="app-detail-nav"
+                onClick={() => onIndexChange((activeIndex + 1) % total)}
+                aria-label="Next screenshot"
+              >
+                <ChevronRight size={24} />
+              </button>
+            )}
+          </div>
+
           {total > 1 && (
-            <button
-              type="button"
-              className="shot-nav-btn prev"
-              onClick={() => onIndexChange((activeIndex - 1 + total) % total)}
-              aria-label="Previous screenshot"
-            >
-              <ChevronLeft size={24} />
-            </button>
-          )}
-
-          <div className="shot-img-container">
-            <img
-              src={currentScreen.src}
-              alt={`${project.name} - ${currentScreen.title}`}
-              className="shot-modal-img"
-            />
-          </div>
-
-          {total > 1 && (
-            <button
-              type="button"
-              className="shot-nav-btn next"
-              onClick={() => onIndexChange((activeIndex + 1) % total)}
-              aria-label="Next screenshot"
-            >
-              <ChevronRight size={24} />
-            </button>
+            <div className="app-detail-thumbs">
+              {project.screenshots.map((s, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  className={`app-detail-thumb-btn ${idx === activeIndex ? 'active' : ''}`}
+                  onClick={() => onIndexChange(idx)}
+                  aria-label={`View screenshot ${idx + 1}: ${s.title}`}
+                  aria-current={idx === activeIndex ? 'true' : undefined}
+                >
+                  <img src={s.src} alt="" />
+                </button>
+              ))}
+            </div>
           )}
         </div>
 
-        {/* Thumbnail Strip */}
-        <div className="shot-thumb-strip">
-          {project.screenshots.map((s, idx) => (
-            <button
-              key={idx}
-              type="button"
-              className={`shot-thumb-btn ${idx === activeIndex ? 'active' : ''}`}
-              onClick={() => onIndexChange(idx)}
-            >
-              <img src={s.src} alt="" />
-              <span>{idx + 1}</span>
-            </button>
-          ))}
-        </div>
-
-        <div className="shot-modal-footer">
-          <div className="shot-store-links">
+        <div className="app-detail-footer">
+          <div className="app-detail-links">
             {project.appStoreUrl && (
-              <a href={project.appStoreUrl} target="_blank" rel="noreferrer" className="action-pill">
-                <Apple size={14} /> App Store <ExternalLink size={12} />
+              <a href={project.appStoreUrl} target="_blank" rel="noreferrer" className="app-detail-link-btn">
+                <Apple size={14} /> App Store <ExternalLink size={14} />
               </a>
             )}
             {project.playStoreUrl && (
-              <a href={project.playStoreUrl} target="_blank" rel="noreferrer" className="action-pill">
-                <Smartphone size={14} /> Google Play <ExternalLink size={12} />
+              <a href={project.playStoreUrl} target="_blank" rel="noreferrer" className="app-detail-link-btn">
+                <Smartphone size={14} /> Google Play <ExternalLink size={14} />
               </a>
             )}
           </div>
-          <span className="shot-package-id">Package: {project.packageId || 'Enterprise proprietary'}</span>
+          {project.packageId && (
+            <span className="app-detail-package">Package: <code>{project.packageId}</code></span>
+          )}
+          <span className="app-detail-screen-count" aria-live="polite">{activeIndex + 1} / {total}</span>
         </div>
       </div>
     </div>
