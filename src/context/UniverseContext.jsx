@@ -35,7 +35,7 @@ export function UniverseProvider({ children }) {
   };
 
   return (
-    <UniverseContext.Provider value={{ universe, setUniverse: setUniverseState, toggleUniverse, isRifting }}>
+    <UniverseContext.Provider value={{ universe, toggleUniverse, isRifting }}>
       {children}
     </UniverseContext.Provider>
   );

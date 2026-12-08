@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Sun, Moon, Github, Menu, X } from 'lucide-react';
+import { useDialog } from '../../hooks/useDialog';
 
 const NAV_LINKS = [
   { href: '#hero', id: 'hero', label: 'Home' },
@@ -20,6 +21,8 @@ function getTimeGreeting() {
 
 export default function EditorialHeader({ isDark, onToggleTheme }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const closeDrawer = () => setMobileOpen(false);
+  const drawerRef = useDialog(mobileOpen, closeDrawer);
   const [activeId, setActiveId] = useState('hero');
   const [expanded, setExpanded] = useState(false);
   const greeting = getTimeGreeting();
@@ -47,8 +50,6 @@ export default function EditorialHeader({ isDark, onToggleTheme }) {
     sections.forEach((sec) => observer.observe(sec));
     return () => observer.disconnect();
   }, []);
-
-  const closeDrawer = () => setMobileOpen(false);
 
   return (
     <>
@@ -119,9 +120,14 @@ export default function EditorialHeader({ isDark, onToggleTheme }) {
 
       {/* Full-screen mobile drawer */}
       <nav
+        ref={drawerRef}
         className={`nav-mobile-drawer ${mobileOpen ? 'is-open' : ''}`}
+        role="dialog"
         aria-label="Mobile Navigation"
+        aria-modal={mobileOpen || undefined}
         aria-hidden={!mobileOpen}
+        inert={mobileOpen ? undefined : ''}
+        tabIndex={-1}
       >
         <button
           type="button"

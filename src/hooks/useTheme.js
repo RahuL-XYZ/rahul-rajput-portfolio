@@ -7,7 +7,6 @@ export function useTheme() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === 'light' || saved === 'dark') return saved;
-      // Default to dark mode for Flutter sleek desktop aesthetic
       return 'dark';
     } catch {
       return 'dark';
@@ -15,11 +14,11 @@ export function useTheme() {
   });
 
   useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
     try {
-      document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem(STORAGE_KEY, theme);
-    } catch (e) {
-      console.warn('Failed to persist theme:', e);
+    } catch {
+      // The theme remains active when storage is unavailable.
     }
   }, [theme]);
 
@@ -27,16 +26,9 @@ export function useTheme() {
     setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
 
-  const setTheme = useCallback((newTheme) => {
-    if (newTheme === 'dark' || newTheme === 'light') {
-      setThemeState(newTheme);
-    }
-  }, []);
-
   return {
     theme,
     isDark: theme === 'dark',
-    toggleTheme,
-    setTheme
+    toggleTheme
   };
 }

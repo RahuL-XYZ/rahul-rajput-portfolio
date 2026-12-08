@@ -16,6 +16,7 @@ import {
   CheckCircle2,
   Maximize2
 } from 'lucide-react';
+import { useDialog } from '../../hooks/useDialog';
 
 export default function AppDetailModal({
   project,
@@ -24,25 +25,11 @@ export default function AppDetailModal({
   onOpenScreenshot
 }) {
   const [activeScreenIdx, setActiveScreenIdx] = useState(0);
+  const dialogRef = useDialog(Boolean(project), onClose);
 
   useEffect(() => {
     setActiveScreenIdx(0);
   }, [project?.id]);
-
-  useEffect(() => {
-    if (!project) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [project, onClose]);
 
   if (!project) return null;
 
@@ -50,14 +37,17 @@ export default function AppDetailModal({
   const currentScreen = screens[activeScreenIdx] || screens[0];
   const isDualStore = project.appStoreUrl && project.playStoreUrl;
   const hasAnyStore = project.appStoreUrl || project.playStoreUrl;
+  const ScreenStage = onOpenScreenshot ? 'button' : 'div';
 
   return (
     <div
+      ref={dialogRef}
       className="app-detail-modal-overlay"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="app-detail-title"
+      tabIndex={-1}
     >
       <div className="app-detail-modal-box" onClick={(e) => e.stopPropagation()}>
         {/* Top Bar */}
@@ -145,10 +135,11 @@ export default function AppDetailModal({
                   </button>
                 )}
 
-                <div
+                <ScreenStage
                   className="app-detail-screen-stage"
-                  onClick={() => onOpenScreenshot && onOpenScreenshot(project, activeScreenIdx)}
-                  title={onOpenScreenshot ? 'Click to open full-screen gallery' : undefined}
+                  type={onOpenScreenshot ? 'button' : undefined}
+                  onClick={onOpenScreenshot ? () => onOpenScreenshot(project, activeScreenIdx) : undefined}
+                  aria-label={onOpenScreenshot ? `Open full view of ${currentScreen.title}` : undefined}
                 >
                   <img
                     src={currentScreen.src}
@@ -160,7 +151,7 @@ export default function AppDetailModal({
                       <Maximize2 size={12} /> Full View
                     </span>
                   )}
-                </div>
+                </ScreenStage>
 
                 {screens.length > 1 && (
                   <button

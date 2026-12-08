@@ -1,23 +1,25 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { ExternalLink, Smartphone, Tablet, Globe, Lock, X, ChevronRight } from 'lucide-react';
 import GlitchText from '../ui/GlitchText';
 import MagneticButton from '../ui/MagneticButton';
 import { projects } from '../../data/projects';
 import { useUniverse } from '../../context/UniverseContext';
+import { useDialog } from '../../hooks/useDialog';
 import '../../styles/projects.css';
+
+const featuredIds = new Set(['baurow', 'calcounts-pro', 'hiregroww', 'fitterloop', 'glowpeer']);
+const featuredProjects = projects.filter(({ id }) => featuredIds.has(id));
+const otherProjects = projects.filter(({ id }) => !featuredIds.has(id));
 
 export default function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState(null);
+  const closeProject = () => setSelectedProject(null);
+  const dialogRef = useDialog(Boolean(selectedProject), closeProject);
+  const titleId = useId();
   const [showAll, setShowAll] = useState(false);
   const [activeScreens, setActiveScreens] = useState({});
   const { universe } = useUniverse();
   const isBatman = universe === 'batman';
-
-  // Featured 5 according to spec: Baurow, CalCounts Pro, HireGroww, Fitterloop, Glowpeer
-  const featuredIds = ['baurow', 'calcounts-pro', 'hiregroww', 'fitterloop', 'glowpeer'];
-  
-  const featuredProjects = projects.filter(p => featuredIds.includes(p.id));
-  const otherProjects = projects.filter(p => !featuredIds.includes(p.id));
 
   const setProjectScreen = (projectId, screenIdx) => {
     setActiveScreens(prev => ({ ...prev, [projectId]: screenIdx }));
@@ -381,11 +383,20 @@ export default function ProjectsSection() {
 
         {/* Case Study Deep Inspection Modal */}
         {selectedProject && (
-          <div className="sv-modal-backdrop" onClick={() => setSelectedProject(null)}>
-            <div className="sv-modal-dialog" onClick={(e) => e.stopPropagation()}>
-              <button 
-                className="sv-modal-close" 
-                onClick={() => setSelectedProject(null)}
+          <div
+            ref={dialogRef}
+            className="sv-modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            tabIndex={-1}
+            onClick={closeProject}
+          >
+            <div className="sv-modal-dialog" data-lenis-prevent onClick={(e) => e.stopPropagation()}>
+              <button
+                type="button"
+                className="sv-modal-close"
+                onClick={closeProject}
                 aria-label="Close modal"
               >
                 <X size={20} />
@@ -404,7 +415,7 @@ export default function ProjectsSection() {
                     className="mission-app-logo in-modal" 
                   />
                 )}
-                <h2 className="mission-title" style={{ fontSize: '36px' }}>{selectedProject.name}</h2>
+                <h2 id={titleId} className="mission-title" style={{ fontSize: '36px' }}>{selectedProject.name}</h2>
               </div>
               <p className="mission-desc">{selectedProject.description}</p>
 

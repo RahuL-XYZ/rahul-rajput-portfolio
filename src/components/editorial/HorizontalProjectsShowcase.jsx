@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { 
   Apple, 
   Smartphone, 
@@ -13,38 +13,22 @@ import {
   X
 } from 'lucide-react';
 import { projects } from '../../data/projects';
+import { useDialog } from '../../hooks/useDialog';
 import ScreenshotModal from './ScreenshotModal';
 import AppDetailModal from './AppDetailModal';
 
+// CalCounts Pro has its own tablet showcase.
+const mobileProjects = projects.filter(({ id }) => id !== 'calcounts-pro');
+const displayProjects = mobileProjects.length < 6 ? [...mobileProjects, ...mobileProjects] : mobileProjects;
+
 export default function HorizontalProjectsShowcase() {
   const [isPaused, setIsPaused] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
   const [modalProject, setModalProject] = useState(null);
   const [modalIndex, setModalIndex] = useState(0);
   const [showAllModal, setShowAllModal] = useState(false);
   const [detailProject, setDetailProject] = useState(null);
 
-  useEffect(() => {
-    if (!showAllModal) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setShowAllModal(false);
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [showAllModal]);
-
-  // Exclude CalCounts Pro tablet app (displayed in the dedicated Web & Tablet Systems section)
-  const mobileProjects = projects.filter((p) => p.id !== 'calcounts-pro');
-
-  // Ensure each track has enough cards to cleanly fill any screen resolution before looping
-  const displayProjects = mobileProjects.length > 0 && mobileProjects.length < 6
-    ? [...mobileProjects, ...mobileProjects]
-    : mobileProjects;
+  const allAppsRef = useDialog(showAllModal, () => setShowAllModal(false));
 
   const handleOpenModal = (project, idx = 0) => {
     setModalProject(project);
@@ -55,9 +39,10 @@ export default function HorizontalProjectsShowcase() {
     setModalProject(null);
   };
 
-  const renderProjectCard = (p, uniqueKey) => {
+  const renderProjectCard = (p, uniqueKey, duplicate = false) => {
     const primaryScreen = p.screenshots?.[0];
     const isDualStore = p.appStoreUrl && p.playStoreUrl;
+    const tabIndex = duplicate ? -1 : undefined;
 
     return (
       <div 
@@ -148,6 +133,7 @@ export default function HorizontalProjectsShowcase() {
                 rel="noreferrer" 
                 className="hz-store-btn apple"
                 title="View on Apple App Store"
+                tabIndex={tabIndex}
               >
                 <Apple size={13} /> <span>iOS</span> <ArrowUpRight size={11} />
               </a>
@@ -159,6 +145,7 @@ export default function HorizontalProjectsShowcase() {
                 rel="noreferrer" 
                 className="hz-store-btn google"
                 title="View on Google Play Store"
+                tabIndex={tabIndex}
               >
                 <Smartphone size={13} /> <span>Android</span> <ArrowUpRight size={11} />
               </a>
@@ -174,6 +161,8 @@ export default function HorizontalProjectsShowcase() {
               className="hz-gallery-trigger"
               onClick={() => handleOpenModal(p, 0)}
               title="View all screenshots"
+              aria-label={`View ${p.name} screenshots`}
+              tabIndex={tabIndex}
             >
               <Images size={13} />
               <span>{p.screenshots.length} Screens</span>
@@ -184,6 +173,7 @@ export default function HorizontalProjectsShowcase() {
               className="hz-gallery-trigger"
               onClick={() => setDetailProject(p)}
               aria-label={`View ${p.name} details`}
+              tabIndex={tabIndex}
             >
               <span>View Details</span>
             </button>
@@ -233,7 +223,7 @@ export default function HorizontalProjectsShowcase() {
             </button>
             <button
               type="button"
-              className={`hz-ctrl-btn ${isPaused ? 'paused' : ''}`}
+              className={`hz-ctrl-btn auto-scroll ${isPaused ? 'paused' : ''}`}
               onClick={() => setIsPaused(!isPaused)}
               title={isPaused ? "Resume auto-scroll" : "Pause auto-scroll"}
               aria-label={isPaused ? "Resume auto-scroll" : "Pause auto-scroll"}
@@ -245,25 +235,8 @@ export default function HorizontalProjectsShowcase() {
         </div>
       </div>
 
-      {/* Auto-Scroll Indicator */}
-      <div className="horizontal-scroll-hint">
-        <span className={`pulse-indicator ${isPaused || isHovered ? 'paused' : ''}`} />
-        <span>
-          {isPaused 
-            ? 'Auto-scroll is paused · Click resume to start looping' 
-            : isHovered 
-              ? 'Hovering card: auto-scroll paused for inspection' 
-              : 'Infinite continuous loop active · Hover over any card to inspect'}
-        </span>
-      </div>
-
-      {/* Infinite Seamless Two-Track Marquee Wrapper */}
-      <div 
-        className="horizontal-marquee-wrapper"
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-      >
-        <div className={`horizontal-marquee-row ${isPaused || isHovered ? 'is-paused' : ''}`}>
+      <div className="horizontal-marquee-wrapper">
+        <div className={`horizontal-marquee-row ${isPaused ? 'is-paused' : ''}`}>
           {/* Track 1 */}
           <div className="horizontal-marquee-track">
             {displayProjects.map((p, idx) => renderProjectCard(p, `t1-${p.id}-${idx}`))}
@@ -271,7 +244,7 @@ export default function HorizontalProjectsShowcase() {
 
           {/* Track 2 (Seamless Infinite Clone: Immediately follows Track 1) */}
           <div className="horizontal-marquee-track" aria-hidden="true">
-            {displayProjects.map((p, idx) => renderProjectCard(p, `t2-${p.id}-${idx}`))}
+            {displayProjects.map((p, idx) => renderProjectCard(p, `t2-${p.id}-${idx}`, true))}
           </div>
         </div>
       </div>
@@ -279,11 +252,13 @@ export default function HorizontalProjectsShowcase() {
       {/* See All Apps Popup Modal */}
       {showAllModal && (
         <div
+          ref={allAppsRef}
           className="all-apps-modal-overlay"
           onClick={() => setShowAllModal(false)}
           role="dialog"
           aria-modal="true"
           aria-labelledby="all-apps-modal-title"
+          tabIndex={-1}
         >
           <div className="all-apps-modal-box" onClick={(e) => e.stopPropagation()}>
             <div className="all-apps-modal-header">

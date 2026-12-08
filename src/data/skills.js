@@ -68,9 +68,3 @@ export const skillCategories = [
     ]
   }
 ];
-
-// Preserved backwards compatibility
-export const skillGroups = skillCategories.map(cat => ({
-  title: cat.title,
-  items: cat.skills.map(s => s.name)
-}));

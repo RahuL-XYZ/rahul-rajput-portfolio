@@ -3,6 +3,8 @@ import { Mail, Linkedin, Github, FileText, Send, CheckCircle2, AlertCircle } fro
 import GlitchText from '../ui/GlitchText';
 import MagneticButton from '../ui/MagneticButton';
 import { useUniverse } from '../../context/UniverseContext';
+import { contactDraftUrl, contactEmail } from '../../utils/contactDraft';
+import { resumePdfUrl } from '../../utils/downloadResume';
 import '../../styles/contact.css';
 
 export default function ContactSection({ onPlaySound }) {
@@ -36,8 +38,7 @@ export default function ContactSection({ onPlaySound }) {
         type: 'success',
         message: 'Message prepared. Opening your email client to send.'
       });
-      const mailtoUrl = `mailto:rahul77478@gmail.com?subject=Mission%20Inquiry%20from%20${encodeURIComponent(formData.name)}&body=${encodeURIComponent(`From: ${formData.name} (${formData.email})\n\nMessage:\n${formData.message}`)}`;
-      window.location.href = mailtoUrl;
+      window.location.href = contactDraftUrl(formData, 'Mission Inquiry from');
     }, 600);
   };
 
@@ -69,7 +70,7 @@ export default function ContactSection({ onPlaySound }) {
 
             <div className="sv-contact-cards-list">
               <a 
-                href="mailto:rahul77478@gmail.com" 
+                href={`mailto:${contactEmail}`}
                 className="contact-card-link"
               >
                 <div className="contact-icon-box">
@@ -112,7 +113,7 @@ export default function ContactSection({ onPlaySound }) {
               </a>
 
               <a 
-                href="/Rahul_Rajput_Resume.pdf" 
+                href={resumePdfUrl}
                 download="Rahul_Rajput_Flutter_Developer_Resume.pdf"
                 className="contact-card-link blue"
                 title="Download Rahul Rajput's Official Resume PDF"

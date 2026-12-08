@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { education } from '../../data/experience';
 import rahulImg from '../../assets/rahul_rajput.jpg';
+import { downloadTextResume } from '../../utils/downloadResume';
 
 function handleSpotlightMove(e) {
   const card = e.currentTarget;
@@ -303,32 +304,6 @@ function OrbitalWatchClock() {
 }
 
 export default function EditorialPerson() {
-  const downloadResume = () => {
-    const text = `RAHUL RAJPUT — Flutter Developer
-Korba, Chhattisgarh | rahul77478@gmail.com | +91 7000036929
-LinkedIn: https://www.linkedin.com/in/rahul-rajput-155616188
-
-PROFESSIONAL SUMMARY
-Flutter Developer with 3.8+ years of production experience building and shipping cross-platform mobile apps for iOS and Android. Delivered 9 apps on Google Play Store and 8 on Apple App Store with clean architecture, Riverpod, and Firebase.
-
-EXPERIENCE
-- Codiant (A YASH Technologies Company) — Associate Software Engineer (Apr 2023 – Jun 2026)
-  Baurow, CalCounts Pro, HireGroww, Fitterloop, Glowpeer
-- Imaginar Technologies — Associate Software Engineer (May 2022 – Nov 2022)
-  FoodIngram App
-
-EDUCATION
-- MBA: RKDF University, Bhopal (2020-2022)
-- B.E. in Computer Science: SISTec, Bhopal (2016-2020)`;
-    const blob = new Blob([text], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Rahul_Rajput_Resume.txt';
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
   return (
     <section className="ed-section awrs-about-sec" id="person">
       <div className="awrs-section-header reveal-ready">
@@ -424,7 +399,7 @@ EDUCATION
                   <span className="line-3">together.</span>
                 </p>
 
-                <button type="button" onClick={downloadResume} className="awrs-cv-btn">
+                <button type="button" onClick={downloadTextResume} className="awrs-cv-btn">
                   <Download size={14} />
                   <span>Resume</span>
                 </button>

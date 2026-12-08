@@ -32,10 +32,6 @@ import ContactSection from './components/sections/ContactSection';
 import { useAudio } from './hooks/useAudio';
 import { useReducedMotion } from './hooks/useReducedMotion';
 
-// Styles
-import './styles/base.css';
-import './styles/responsive.css';
-
 function SpiderVerseMain() {
   const { universe } = useUniverse();
   const isBatman = universe === 'batman';
@@ -62,13 +58,13 @@ function SpiderVerseMain() {
       smoothWheel: true
     });
 
-    function raf(time) {
+    let frameId = requestAnimationFrame(function tick(time) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
+      frameId = requestAnimationFrame(tick);
+    });
 
     return () => {
+      cancelAnimationFrame(frameId);
       lenis.destroy();
     };
   }, [prefersReduced]);

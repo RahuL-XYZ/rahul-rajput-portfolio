@@ -1,31 +1,34 @@
 import React, { useEffect, useId } from 'react';
 import { X, ChevronLeft, ChevronRight, Apple, Smartphone, ExternalLink } from 'lucide-react';
+import { useDialog } from '../../hooks/useDialog';
 
 export default function ScreenshotModal({ project, activeIndex, onClose, onIndexChange }) {
   const titleId = useId();
   const total = project?.screenshots?.length || 0;
+  const dialogRef = useDialog(total > 0, onClose);
 
   useEffect(() => {
     if (!total) return;
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowRight') onIndexChange((activeIndex + 1) % total);
       if (e.key === 'ArrowLeft') onIndexChange((activeIndex - 1 + total) % total);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeIndex, total, onClose, onIndexChange]);
+  }, [activeIndex, total, onIndexChange]);
 
   if (!total) return null;
   const currentScreen = project.screenshots[activeIndex] || project.screenshots[0];
 
   return (
     <div
+      ref={dialogRef}
       className="app-detail-modal-overlay shot-modal-overlay"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
+      tabIndex={-1}
     >
       <div className="app-detail-modal-box shot-modal-card" onClick={(e) => e.stopPropagation()}>
         <div className="app-detail-header">

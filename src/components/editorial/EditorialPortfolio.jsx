@@ -16,17 +16,15 @@ import EditorialFooter from './EditorialFooter';
 export default function EditorialPortfolio() {
   const { theme, isDark, toggleTheme } = useTheme();
 
-  // Wire up awrs.me-style scroll animations globally
   useGlobalScrollReveal();
   useScrollProgress();
   useScrollAwareNav(24);
 
   return (
     <div className="editorial-shell" data-theme={theme}>
-      {/* Scroll progress bar — 2px accent line at top */}
       <div id="scroll-progress-bar" className="scroll-progress-bar" aria-hidden="true" />
 
-      <a href="#hero" className="sv-skip-link">
+      <a href="#content" className="sv-skip-link">
         Skip to main content
       </a>
 
@@ -35,7 +33,7 @@ export default function EditorialPortfolio() {
         onToggleTheme={toggleTheme}
       />
 
-      <main id="content" className="editorial-main">
+      <main id="content" tabIndex={-1} className="editorial-main">
         <EditorialHero />
         <HorizontalProjectsShowcase />
         <EditorialWebShowcase />

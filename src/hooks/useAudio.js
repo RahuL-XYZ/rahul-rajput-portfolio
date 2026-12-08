@@ -13,6 +13,7 @@ export function useAudio() {
   const ambientOsc1Ref = useRef(null);
   const ambientOsc2Ref = useRef(null);
   const ambientGainRef = useRef(null);
+  const ambientStopRef = useRef(null);
   const hasInteractedRef = useRef(false);
 
   // Initialize Web Audio Context safely on first user gesture
@@ -29,14 +30,23 @@ export function useAudio() {
 
   // Ambient synth drone
   const startAmbient = useCallback(() => {
-    if (!audioCtxRef.current || isMuted) return;
-    if (audioCtxRef.current.state === 'suspended') {
-      audioCtxRef.current.resume();
+    const ctx = audioCtxRef.current;
+    if (!ctx || isMuted) return;
+    if (ctx.state === 'suspended') {
+      void ctx.resume().catch(() => {});
     }
-    if (ambientGainRef.current) return; // already running
+    if (ambientStopRef.current !== null) {
+      clearTimeout(ambientStopRef.current);
+      ambientStopRef.current = null;
+      const gain = ambientGainRef.current.gain;
+      const now = ctx.currentTime;
+      gain.cancelScheduledValues(now);
+      gain.setValueAtTime(Math.max(gain.value, 0.0001), now);
+      gain.exponentialRampToValueAtTime(0.035, now + 0.8);
+    }
+    if (ambientGainRef.current) return;
 
     try {
-      const ctx = audioCtxRef.current;
       const gain = ctx.createGain();
       gain.gain.setValueAtTime(0.001, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.035, ctx.currentTime + 3);
@@ -71,43 +81,44 @@ export function useAudio() {
   }, [isMuted]);
 
   const stopAmbient = useCallback(() => {
+    if (!ambientGainRef.current || !audioCtxRef.current || ambientStopRef.current !== null) return;
     try {
-      if (ambientGainRef.current && audioCtxRef.current) {
-        const ctx = audioCtxRef.current;
-        ambientGainRef.current.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.8);
-        setTimeout(() => {
-          ambientOsc1Ref.current?.stop();
-          ambientOsc2Ref.current?.stop();
-          ambientOsc1Ref.current?.disconnect();
-          ambientOsc2Ref.current?.disconnect();
-          ambientGainRef.current?.disconnect();
-          ambientOsc1Ref.current = null;
-          ambientOsc2Ref.current = null;
-          ambientGainRef.current = null;
-        }, 900);
-      }
+      const now = audioCtxRef.current.currentTime;
+      const gain = ambientGainRef.current.gain;
+      gain.cancelScheduledValues(now);
+      gain.setValueAtTime(Math.max(gain.value, 0.0001), now);
+      gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
+      ambientStopRef.current = setTimeout(() => {
+        ambientStopRef.current = null;
+        ambientOsc1Ref.current.stop();
+        ambientOsc2Ref.current.stop();
+        ambientOsc1Ref.current.disconnect();
+        ambientOsc2Ref.current.disconnect();
+        ambientGainRef.current.disconnect();
+        ambientOsc1Ref.current = null;
+        ambientOsc2Ref.current = null;
+        ambientGainRef.current = null;
+      }, 900);
     } catch (e) {
       console.warn('Failed to stop ambient audio', e);
     }
   }, []);
 
   const toggleMute = useCallback(() => {
-    setIsMuted(prev => {
-      const next = !prev;
-      try {
-        localStorage.setItem('spiderverse_muted', String(next));
-      } catch {}
-
-      if (!hasInteractedRef.current) {
-        hasInteractedRef.current = true;
-        initAudio();
-      }
-
-      return next;
-    });
+    if (!hasInteractedRef.current) {
+      hasInteractedRef.current = true;
+      initAudio();
+    }
+    setIsMuted((muted) => !muted);
   }, [initAudio]);
 
   useEffect(() => {
+    try {
+      localStorage.setItem('spiderverse_muted', String(isMuted));
+    } catch {
+      // Audio controls remain available without preference storage.
+    }
+
     if (!isMuted && hasInteractedRef.current) {
       startAmbient();
     } else {
@@ -115,16 +126,23 @@ export function useAudio() {
     }
   }, [isMuted, startAmbient, stopAmbient]);
 
+  useEffect(() => () => {
+    clearTimeout(ambientStopRef.current);
+    const ctx = audioCtxRef.current;
+    audioCtxRef.current = null;
+    if (ctx && ctx.state !== 'closed') void ctx.close().catch(() => {});
+  }, []);
+
   // Handle visibility change (pause audio when tab hidden)
   useEffect(() => {
     const handleVisibilityChange = () => {
       if (document.hidden) {
         if (audioCtxRef.current?.state === 'running') {
-          audioCtxRef.current.suspend();
+          void audioCtxRef.current.suspend().catch(() => {});
         }
       } else {
         if (!isMuted && audioCtxRef.current?.state === 'suspended') {
-          audioCtxRef.current.resume();
+          void audioCtxRef.current.resume().catch(() => {});
         }
       }
     };
@@ -138,7 +156,7 @@ export function useAudio() {
     initAudio();
     if (!audioCtxRef.current) return;
     if (audioCtxRef.current.state === 'suspended') {
-      audioCtxRef.current.resume();
+      void audioCtxRef.current.resume().catch(() => {});
     }
 
     try {

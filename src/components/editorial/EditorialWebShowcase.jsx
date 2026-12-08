@@ -13,52 +13,18 @@ import {
   Images 
 } from 'lucide-react';
 import kharchaPaaniLogo from '../../assets/projects/kharcha_paani_logo.png';
-import kharchaPaaniScreen from '../../assets/projects/kharcha_paani_admin_screen.png';
-import calcountsProLogo from '../../assets/projects/calcounts_pro_logo.png';
-import calcountsPro1 from '../../assets/projects/calcounts_pro_screen_1.png';
-import calcountsPro2 from '../../assets/projects/calcounts_pro_screen_2.png';
-import calcountsPro3 from '../../assets/projects/calcounts_pro_screen_3.png';
-import calcountsPro4 from '../../assets/projects/calcounts_pro_screen_4.png';
 import { webApplications } from '../../data/webProjects';
 import ScreenshotModal from './ScreenshotModal';
+
+const kharchaAdmin = webApplications.find(({ id }) => id === 'kharcha-paani-admin');
+const calcountsPro = webApplications.find(({ id }) => id === 'calcounts-pro-web');
+const tabletScreens = calcountsPro.screenshots;
+const companionWebApps = webApplications.filter(({ id }) => id !== 'calcounts-pro-web');
 
 export default function EditorialWebShowcase() {
   const [modalProject, setModalProject] = useState(null);
   const [modalIndex, setModalIndex] = useState(0);
   const [activeTabletThumb, setActiveTabletThumb] = useState(0);
-
-  const tabletScreens = [
-    { src: calcountsPro1, title: 'Instructor Day Dashboard', caption: 'Manage active, pending, and accepted client training requests in a tablet-optimized grid' },
-    { src: calcountsPro2, title: 'Client Intake & Burn Table', caption: 'Weekly calories burned vs intake balance matrix with data visualizers' },
-    { src: calcountsPro3, title: 'Member Nutrition Insights', caption: 'Target vs actual intake comparison for protein, carbs, and fats' },
-    { src: calcountsPro4, title: 'Tablet Sign-In Experience', caption: 'Split landscape-optimized interface designed for fitness professionals' }
-  ];
-
-  const kharchaAdmin = webApplications.find(w => w.id === 'kharcha-paani-admin') || {
-    name: 'Kharcha Paani — Web Admin Portal',
-    tagline: 'Shared Household Expense & Settlement Administration System',
-    category: 'React 19 & Cloud Firestore',
-    browserUrl: 'kharchapaani-890b8.web.app/login',
-    liveUrl: 'https://kharchapaani-890b8.web.app/login',
-    githubUrl: 'https://github.com/RahuL-XYZ/Kharcha-Paani-Admin',
-    description: 'A modern, production-grade administration panel built for Kharcha Paani. Deployed on Firebase Hosting, it provides administrators with cross-household auditing, collectionGroup expense querying, user management, and real-time financial settlement ledgers.',
-    stack: ['React 19', 'Vite', 'Firebase Auth', 'Cloud Firestore', 'Tailwind CSS', 'Recharts', 'Zod'],
-    screenshots: [
-      { src: kharchaPaaniScreen, title: 'Kharcha Paani Web Admin Portal', caption: 'Administrative authentication, household auditing, and cross-group settlement management' }
-    ]
-  };
-
-  const calcountsPro = webApplications.find(w => w.id === 'calcounts-pro-web') || {
-    name: 'CalCounts Pro — Tablet Instructor Application',
-    tagline: 'Tablet-Optimized Client Analytics & Macro Tracking System',
-    category: 'Tablet Application & Dashboard',
-    liveUrl: 'https://play.google.com/store/apps/details?id=com.codiant.calcountsinstructor&hl=en_IN',
-    description: 'Engineered an adaptive, tablet-first instructor dashboard enabling certified fitness coaches to manage client rosters, evaluate intake vs expenditure balance matrices, and inspect macro adherence charts on high-resolution tablet screens.',
-    stack: ['Flutter', 'Tablet Optimization', 'Data Visualizations', 'Firebase Firestore', 'State Management', 'Interactive Charts'],
-    screenshots: tabletScreens
-  };
-
-  const companionWebApps = webApplications.filter(w => w.id !== 'calcounts-pro-web');
 
   const handleOpenScreens = (project, idx = 0) => {
     setModalProject(project);
@@ -182,7 +148,7 @@ export default function EditorialWebShowcase() {
                 {/* Browser Screen Capture */}
                 <div className="browser-screen-wrap">
                   <img 
-                    src={kharchaPaaniScreen} 
+                    src={kharchaAdmin.screenshots[0].src}
                     alt="Kharcha Paani Web Admin Portal Interface" 
                     className="browser-screen-img"
                     loading="lazy"
@@ -204,7 +170,7 @@ export default function EditorialWebShowcase() {
           <div className="featured-web-header">
             <div className="web-brand-group">
               <img 
-                src={calcountsProLogo} 
+                src={calcountsPro.logo}
                 alt="CalCounts Pro Logo" 
                 className="web-brand-logo"
                 loading="lazy"
@@ -225,7 +191,7 @@ export default function EditorialWebShowcase() {
 
             <div className="web-action-links">
               <a 
-                href="https://play.google.com/store/apps/details?id=com.codiant.calcountsinstructor&hl=en_IN" 
+                href={calcountsPro.liveUrl}
                 target="_blank" 
                 rel="noreferrer" 
                 className="web-primary-btn play-btn"

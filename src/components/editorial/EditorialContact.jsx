@@ -1,28 +1,28 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Linkedin, Github, Download, Check, ArrowUpRight } from 'lucide-react';
+import { contactDraftUrl, contactEmail } from '../../utils/contactDraft';
+import { downloadTextResume } from '../../utils/downloadResume';
 
 export default function EditorialContact() {
-  const [formSubmitted, setFormSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
 
-  const email = 'rahul77478@gmail.com';
   const phone = '+91 7000036929';
   const linkedinUrl = 'https://www.linkedin.com/in/rahul-rajput-155616188';
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setFormSubmitted(true);
-    setTimeout(() => setFormSubmitted(false), 5000);
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const fields = Object.fromEntries(new FormData(event.currentTarget));
+    window.location.href = contactDraftUrl(fields, 'Portfolio inquiry from');
   };
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(email);
+      await navigator.clipboard.writeText(contactEmail);
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2000);
     } catch {
-      window.location.href = `mailto:${email}`;
+      window.location.href = `mailto:${contactEmail}`;
     }
   };
 
@@ -34,32 +34,6 @@ export default function EditorialContact() {
     } catch {
       window.location.href = `tel:${phone}`;
     }
-  };
-
-  const downloadResume = () => {
-    const text = `RAHUL RAJPUT — Flutter Developer
-Korba, Chhattisgarh | rahul77478@gmail.com | +91 7000036929
-LinkedIn: https://www.linkedin.com/in/rahul-rajput-155616188
-
-PROFESSIONAL SUMMARY
-Flutter Developer with 3.8+ years of production experience building and shipping cross-platform mobile apps for iOS and Android. Delivered 9 apps on Google Play Store and 8 on Apple App Store with clean architecture, Riverpod, and Firebase.
-
-EXPERIENCE
-- Codiant (A YASH Technologies Company) — Associate Software Engineer (Apr 2023 – Jun 2026)
-  Baurow, CalCounts Pro, HireGroww, Fitterloop, Glowpeer
-- Imaginar Technologies — Associate Software Engineer (May 2022 – Nov 2022)
-  FoodIngram App
-
-EDUCATION
-- MBA: RKDF University, Bhopal (2020-2022)
-- B.E. in Computer Science: SISTec, Bhopal (2016-2020)`;
-    const blob = new Blob([text], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Rahul_Rajput_Resume.txt';
-    a.click();
-    URL.revokeObjectURL(url);
   };
 
   return (
@@ -78,7 +52,7 @@ EDUCATION
           <div className="contact-direct-actions">
             <button type="button" className="contact-pill-btn" onClick={copyEmail}>
               <Mail size={15} />
-              <span>{copiedEmail ? 'Email copied!' : email}</span>
+              <span>{copiedEmail ? 'Email copied!' : contactEmail}</span>
               {copiedEmail ? <Check size={14} /> : <ArrowUpRight size={14} />}
             </button>
 
@@ -88,7 +62,7 @@ EDUCATION
               {copiedPhone ? <Check size={14} /> : <ArrowUpRight size={14} />}
             </button>
 
-            <button type="button" className="contact-pill-btn download-btn" onClick={downloadResume}>
+            <button type="button" className="contact-pill-btn download-btn" onClick={downloadTextResume}>
               <Download size={15} />
               <span>Download Official Resume (.txt)</span>
             </button>
@@ -113,7 +87,9 @@ EDUCATION
               <label htmlFor="name">Your name</label>
               <input
                 id="name"
+                name="name"
                 type="text"
+                autoComplete="name"
                 required
                 placeholder="e.g. Meena or David"
               />
@@ -123,7 +99,9 @@ EDUCATION
               <label htmlFor="email">Your email</label>
               <input
                 id="email"
+                name="email"
                 type="email"
+                autoComplete="email"
                 required
                 placeholder="you@company.com"
               />
@@ -133,6 +111,7 @@ EDUCATION
               <label htmlFor="message">What are you building, and what needs to ship?</label>
               <textarea
                 id="message"
+                name="message"
                 rows={4}
                 required
                 placeholder="A couple of sentences about the mobile app, target stores, and key timeline..."
@@ -140,10 +119,10 @@ EDUCATION
             </div>
 
             <button type="submit" className="btn-primary form-submit-btn">
-              {formSubmitted ? 'Message Received ✓' : 'Send message'}
+              Open email draft
             </button>
             <p className="form-note">
-              Goes directly to rahul77478@gmail.com. I reply personally within 24 hours.
+              Review and send the draft from your email app.
             </p>
           </form>
         </div>

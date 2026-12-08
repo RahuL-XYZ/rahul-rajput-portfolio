@@ -1,6 +1,6 @@
 # 🕷️ Rahul Rajput — Interactive Developer Portfolio
 
-Cinematic, Spider-Verse-inspired portfolio showcasing production mobile applications, architecture case studies, and engineering experience by **Rahul Rajput** — **Flutter Developer & Mobile Application Engineer**.
+Developer portfolio by **Rahul Rajput**, a **Flutter Developer & Mobile Application Engineer**. The default editorial view presents mobile and web projects, case studies, and engineering experience. The optional cinematic view offers interactive Spider-Verse and Batman themes.
 
 Built with **React, Vite, Lenis, Canvas 2D, and CSS animations**.
 
@@ -8,6 +8,7 @@ Built with **React, Vite, Lenis, Canvas 2D, and CSS animations**.
 
 ## 🚀 Key Features
 
+- **Editorial Portfolio**: Light and dark themes, app details, screenshot galleries, and contact options. The contact form opens a draft in the visitor's email app.
 - **Spider-Verse Cinematic Visuals**: Halftone comic-book overlays, chromatic glitch effects, dynamic neon lighting in Spider-Red (`#E62429`), Electric Blue (`#1464F4`), and Neon Cyan (`#00D9FF`).
 - **Intro Sequence**: Procedurally animated spider-web canvas, glowing particle birth, superhero silhouette reveal, and session-remembered skip controls (`sessionStorage`).
 - **Comic-Panel Origin Story**: Comic-styled angled panels with halftone dot gradients, detailing 3.8+ years of Flutter engineering, clean architecture, and reactive state management.
